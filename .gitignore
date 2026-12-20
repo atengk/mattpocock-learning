@@ -35,7 +35,7 @@ temp/
 *.tmp
 *.temp
 scratch/
-.scratch/
+# 放行 .scratch/ 以随仓库分发 sandbox/.scratch/ 离线工单与探路地图样板（ADR-0002）
 scratchpad/
 .scratchpad/
 .sandbox/

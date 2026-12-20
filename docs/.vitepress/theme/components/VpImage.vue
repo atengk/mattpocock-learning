@@ -25,6 +25,8 @@ export interface VpImageProps {
   width?: string
   /** 是否允许点击平滑放大灯箱，默认 true */
   zoom?: boolean
+  /** 是否按工程图（如 Draw.io 浅色源图）应用柔和画板衬底；未传时对 /diagrams/ 路径自动启用 */
+  diagram?: boolean
 }
 
 const props = withDefaults(defineProps<VpImageProps>(), {
@@ -35,6 +37,12 @@ const props = withDefaults(defineProps<VpImageProps>(), {
   caption: '',
   width: '100%',
   zoom: true,
+  diagram: undefined,
+})
+
+const isDiagramSurface = computed(() => {
+  if (props.diagram !== undefined) return props.diagram
+  return /(?:^|\/)diagrams\//.test(props.src)
 })
 
 /**
@@ -77,7 +85,8 @@ const resolvedDark = computed(() => resolveAssetSrc(props.dark))
         :src="resolvedSrc"
         :alt="alt"
         class="vp-image-el"
-        :class="{ 'no-zoom': !zoom }"
+        :class="{ 'no-zoom': !zoom, 'vp-diagram-surface': isDiagramSurface }"
+        :data-diagram="String(isDiagramSurface)"
         loading="lazy"
       />
     </template>

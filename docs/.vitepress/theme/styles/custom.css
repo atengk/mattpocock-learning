@@ -179,5 +179,40 @@ html.dark .light-only {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* 4. Draw.io 单源浅色工程图画板衬底（深色模式下强制柔和浅灰画板，免双份维护且不刺眼） */
+.vp-doc img.vp-diagram-surface,
+.vp-doc img[src*="/diagrams/"]:not([data-diagram="false"]) {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+}
+
+html.dark .vp-doc img.vp-diagram-surface,
+html.dark .vp-doc img[src*="/diagrams/"]:not([data-diagram="false"]) {
+  color-scheme: only light;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+}
+
+/* 灯箱原图锁定内联像素尺寸，采用 content-box 向外扩展衬底边框避免挤压非正方形比例 */
+html.dark .vp-lightbox-overlay .lightbox-img.is-diagram {
+  color-scheme: only light;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  box-sizing: content-box;
+}
+
 
 

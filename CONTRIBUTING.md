@@ -85,7 +85,7 @@ pnpm release -- --dry-run
 pnpm release v1.2.0
 ```
 
-发版脚本会自动联动更新 `package.json` 中的版本号、创建附注 Git Tag 并执行原子合并推送（`git push origin $CURRENT_BRANCH $TARGET_VERSION`），自动触发云端 Release 制品归档与五维 Docker 容器镜像构建（内置防双跑拓扑门禁）。
+发版脚本会自动联动更新 `package.json` 中的版本号、创建附注 Git Tag 并执行原子合并推送（`git push origin $CURRENT_BRANCH $TARGET_VERSION`），自动触发云端 GitHub Release 制品归档与变更日志生成。
 
 ---
 

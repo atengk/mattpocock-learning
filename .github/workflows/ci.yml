@@ -104,8 +104,13 @@ jobs:
       - name: 确定性安装锁定依赖
         run: pnpm install --frozen-lockfile
 
+      - name: 文档卫生与零绝对路径红线扫描
+        run: pnpm run check:docs
+
       - name: 严格 TypeScript 类型检查
         run: pnpm run typecheck
 
-      - name: 生产级静态站点编译构建
-        run: pnpm run build
+      - name: 生产级静态站点编译构建（根路径与 GitHub Pages 子路径）
+        run: |
+          BASE_PATH=/ pnpm run build
+          pnpm run build:pages

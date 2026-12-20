@@ -43,6 +43,7 @@ let toastTimer: ReturnType<typeof setTimeout> | null = null
 let copyTimer: ReturnType<typeof setTimeout> | null = null
 
 const currentImage = computed(() => images.value[currentIndex.value] ?? null)
+const isDiagramImage = computed(() => Boolean(currentImage.value?.isDiagram))
 const hasMultiple = computed(() => images.value.length > 1)
 const isNearOneToOne = computed(() => Math.abs(zoomScale.value - 1.0) < 0.04)
 
@@ -624,6 +625,7 @@ onUnmounted(() => {
               :src="currentImage.src"
               :alt="currentImage.alt"
               class="lightbox-img"
+              :class="{ 'is-diagram': isDiagramImage }"
               draggable="false"
               :style="{
                 width: `${imgSize.width}px`,

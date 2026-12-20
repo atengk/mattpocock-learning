@@ -136,10 +136,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 # ==============================================================================
-# 💡 容器镜像构建与多场景部署流水线解耦指引
+# 💡 生产与边缘部署模版指引
 # ------------------------------------------------------------------------------
-# 1. 多架构 Docker 镜像构建 (GHCR): 已解耦至独立流水线 .github/workflows/docker.yml
-#    - 打 Tag 发版时，docker.yml 与 release.yml 自动并行执行，极大缩短发版耗时；
-#    - 代码合并至 main/master 分支时，docker.yml 亦可自动刷新 latest 与 short-sha 镜像。
-# 2. 生产与边缘部署模版 (Vercel / Cloudflare / S3 / K8s): .github/workflow-templates/deployments/
+# 本项目默认使用 GitHub Pages 发布（.github/workflows/deploy.yml）。
+# 若需扩展其他静态托管平台，请参阅模版库: .github/workflow-templates/deployments/
 # ==============================================================================

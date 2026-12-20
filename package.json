@@ -21,6 +21,7 @@
     "docs:preview": "vitepress preview docs",
     "commit": "bash scripts/commit.sh",
     "release": "bash scripts/release.sh",
+    "check:docs": "node scripts/check-docs-hygiene.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

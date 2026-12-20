@@ -61,13 +61,13 @@ const zenithConfig = {
  * 学习主线 7 大实战阶段目录映射（按真实工程流转顺序排列）
  */
 const learningStages: Array<{ dir: string; title: string; collapsed?: boolean }> = [
-  { dir: '00-quickstart', title: '00 · 开箱上手与技能路由', collapsed: false },
+  { dir: '00-quickstart', title: '00 · 开箱上手与全局心智', collapsed: false },
   { dir: '01-align-and-model', title: '01 · 需求对齐与领域建模', collapsed: false },
   { dir: '02-plan-and-slice', title: '02 · 规格拆解与任务规划', collapsed: false },
   { dir: '03-build-and-debug', title: '03 · 编码实现与闭环排障', collapsed: false },
   { dir: '04-review-and-evolve', title: '04 · 评审重构与架构演进', collapsed: false },
   { dir: '05-collab-and-meta', title: '05 · 跨会话协作与元技能', collapsed: false },
-  { dir: '06-capstone-lab', title: '06 · 端到端综合实战演练', collapsed: false },
+  { dir: '06-capstone-lab', title: '06 · 真实项目多技能实战剧本', collapsed: false },
 ]
 
 /**
@@ -136,8 +136,25 @@ export default withPwa(defineConfig({
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{css,js,html,svg,png,ico,txt,woff2}'],
+      // 仅预缓存站点核心壳资源（含 index.html/404.html 支撑 navigateFallback），大体积图文与离线 Demo 走运行期缓存
+      globPatterns: ['index.html', '404.html', '**/*.{css,js,ico,woff2}'],
+      globIgnores: ['demos/**', 'images/**', 'diagrams/**', 'screenshots/**'],
+      navigateFallbackDenylist: [/^\/.*\/demos\//, /^\/demos\//],
       runtimeCaching: [
+        {
+          urlPattern: ({ url }) => /\/demos\/.+\.html$/.test(url.pathname),
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'demos-cache',
+            expiration: {
+              maxEntries: 20,
+              maxAgeSeconds: 30 * 24 * 60 * 60,
+            },
+            cacheableResponse: {
+              statuses: [0, 200],
+            },
+          },
+        },
         {
           urlPattern: ({ request }) =>
             request.destination === 'style' ||
@@ -353,7 +370,7 @@ export default withPwa(defineConfig({
               { text: '05 · 跨会话协作与元技能', link: '/05-collab-and-meta/' },
             ],
           },
-          { text: '端到端演练', link: '/06-capstone-lab/' },
+          { text: '组合剧本与演练', link: '/06-capstone-lab/' },
           { text: '原版仓库 ↗', link: 'https://github.com/mattpocock/skills' },
         ],
         sidebar: buildUnifiedSidebar(),

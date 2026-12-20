@@ -22,6 +22,8 @@ export interface LightboxImageItem {
   naturalWidth: number
   /** 原图自然高度（像素） */
   naturalHeight: number
+  /** 是否按工程图（单源浅色 Draw.io 图）应用深色模式柔和画板衬底 */
+  isDiagram: boolean
 }
 
 /**
@@ -36,6 +38,8 @@ export interface HoveredImageInfo {
   naturalWidth: number
   /** 原图自然高度（像素） */
   naturalHeight: number
+  /** 是否按工程图（单源浅色 Draw.io 图）应用深色模式柔和画板衬底 */
+  isDiagram: boolean
 }
 
 const isOpen = ref(false)
@@ -115,12 +119,17 @@ function extractImageMeta(img: HTMLImageElement): LightboxImageItem {
   const fallbackW = rect.width >= 40 ? Math.round(rect.width) : 0
   const fallbackH = rect.height >= 40 ? Math.round(rect.height) : 0
 
+  const isDiagram =
+    img.classList.contains('vp-diagram-surface') ||
+    (/(?:^|\/)diagrams\//.test(src) && img.getAttribute('data-diagram') !== 'false')
+
   return {
     src,
     alt,
     caption: figcaption || alt,
     naturalWidth: img.naturalWidth || fallbackW,
     naturalHeight: img.naturalHeight || fallbackH,
+    isDiagram,
   }
 }
 
