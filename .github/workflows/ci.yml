@@ -8,8 +8,9 @@
 # 核心特性：
 #   - Conventional Commits PR 标题语义化规范静态门禁 (action-semantic-pull-request@v6)
 #   - 工程内置自动化脚本 (scripts/*.sh) 与 Git 客户端钩子 (.githooks/*) 语法与 ShellCheck 扫描
-#   - pnpm 依赖确定性冻结还原与严格 TypeScript 类型诊断 (pnpm typecheck)
-#   - 生产级全站静态站点编译与 SSR 渲染完整性校验 (pnpm build)
+#   - pnpm 依赖确定性冻结还原、文档红线扫描与严格 TypeScript 类型诊断 (pnpm typecheck)
+#   - 生产级全站静态站点双路径编译验证 (BASE_PATH=/ build 与 build:pages)
+#   - Java 21 + Spring Boot 3 实战靶场默认全绿门禁 (sandbox/ mvn test)
 # 部署模版资产指引：
 #   - 部署流水线请参阅 deploy.yml 或参考模版库: .github/workflow-templates/deployments/
 # ==============================================================================
@@ -114,3 +115,24 @@ jobs:
         run: |
           BASE_PATH=/ pnpm run build
           pnpm run build:pages
+
+  # ----------------------------------------------------------------------------
+  # Job 3: Java 21 + Spring Boot 实战靶场默认绿灯门禁 (sandbox/)
+  # ----------------------------------------------------------------------------
+  sandbox-test:
+    name: Java 21 实战靶场默认测试绿灯校验
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v7
+
+      - name: 设置 Java 21 环境 (Temurin LTS)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: 运行 sandbox 默认全绿测试套件
+        working-directory: sandbox
+        run: mvn --batch-mode test

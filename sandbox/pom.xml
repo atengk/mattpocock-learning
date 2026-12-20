@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>io.github.atengk.mattpocock</groupId>
+    <artifactId>commerce-sandbox</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>Matt Pocock Skills Commerce Sandbox</name>
+    <description>零外部中间件的 Java 21 + Spring Boot 3 + H2 电商订单履约与优惠券实战演练靶场</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <surefire.included.groups/>
+        <surefire.excluded.groups>lab-tdd,lab-bug</surefire.excluded.groups>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <groups>${surefire.included.groups}</groups>
+                    <excludedGroups>${surefire.excluded.groups}</excludedGroups>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- TDD 垂直切片变红练手 Profile（对应 coupon 包实验） -->
+        <profile>
+            <id>lab-tdd</id>
+            <properties>
+                <surefire.included.groups>lab-tdd</surefire.included.groups>
+                <surefire.excluded.groups/>
+            </properties>
+        </profile>
+
+        <!-- 高并发超核销排障变红练手 Profile（对应 buggy 包实验） -->
+        <profile>
+            <id>lab-bug</id>
+            <properties>
+                <surefire.included.groups>lab-bug</surefire.included.groups>
+                <surefire.excluded.groups/>
+            </properties>
+        </profile>
+    </profiles>
+</project>
