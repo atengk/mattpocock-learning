@@ -32,7 +32,7 @@ description: 5 分钟装好 mattpocock/skills v1.3.2，完成仓库初始化，�
 
   <VpCard
     title="2. /setup-matt-pocock-skills · 仓库初始化"
-    desc="本仓库真实初始化与旧版 CONTEXT.md → GLOSSARY.md 迁移对话实录，对比 GitHub 追踪器与 sandbox 本地 Markdown 追踪器。"
+    desc="围绕四大追踪器选型、条件分流标签与单/多上下文领域指针，以 commerce-sandbox 靶场完整演示一次仓库初始化落盘。"
     icon="i-lucide-wrench"
     badge="User-invoked"
     badge-type="info"
