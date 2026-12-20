@@ -136,8 +136,8 @@ export default withPwa(defineConfig({
       ],
     },
     workbox: {
-      // 仅预缓存站点核心壳资源（含 index.html/404.html 支撑 navigateFallback），大体积图文与离线 Demo 走运行期缓存
-      globPatterns: ['index.html', '404.html', '**/*.{css,js,ico,woff2}'],
+      // 预缓存核心静态页面与壳资源（匹配每个文档路由的 SSG HTML，防止 navigateFallback 回退 index.html 触发水合失配）；大体积图文与离线 Demo 走运行期缓存
+      globPatterns: ['**/*.{html,css,js,ico,woff2}'],
       globIgnores: ['demos/**', 'images/**', 'diagrams/**', 'screenshots/**'],
       navigateFallbackDenylist: [/^\/.*\/demos\//, /^\/demos\//],
       runtimeCaching: [

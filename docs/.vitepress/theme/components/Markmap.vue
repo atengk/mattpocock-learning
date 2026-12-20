@@ -16,7 +16,7 @@ const props = withDefaults(
     height?: string
   }>(),
   {
-    height: '380px',
+    height: '460px',
   }
 )
 
@@ -130,7 +130,7 @@ watch(() => isDark.value, () => {
 </script>
 
 <template>
-  <div class="markmap-wrapper" :style="{ height }">
+  <div class="markmap-wrapper" :class="{ 'markmap-dark': isDark }" :style="{ height }">
     <div class="markmap-toolbar">
       <button type="button" class="toolbar-btn" title="放大" @click="zoomIn">
         <span class="i-lucide-zoom-in" />

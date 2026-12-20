@@ -214,5 +214,27 @@ html.dark .vp-lightbox-overlay .lightbox-img.is-diagram {
   box-sizing: content-box;
 }
 
+/* 5. Markmap 交互式思维导图深浅色高对比度适配 */
+.markmap-wrapper .markmap {
+  --markmap-text-color: #1e293b;
+  --markmap-code-bg: rgba(79, 70, 229, 0.08);
+  --markmap-code-color: #3730a3;
+  --markmap-circle-open-bg: #ffffff;
+  --markmap-a-color: var(--vp-c-brand-1);
+  --markmap-a-hover-color: var(--vp-c-brand-2);
+  --markmap-font: 400 14px/20px var(--vp-font-family-base, system-ui, -apple-system, sans-serif);
+}
+
+html.dark .markmap-wrapper .markmap,
+.markmap-wrapper.markmap-dark .markmap {
+  --markmap-text-color: #e2e8f0;
+  --markmap-code-bg: rgba(129, 140, 248, 0.18);
+  --markmap-code-color: #c7d2fe;
+  --markmap-circle-open-bg: #1e293b;
+  --markmap-a-color: #93c5fd;
+  --markmap-a-hover-color: #bfdbfe;
+}
+
+
 
 
