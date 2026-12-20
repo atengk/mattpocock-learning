@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="phase-boundaries-smart-zone" name="Phase Boundaries and Smart Zone">
+    <mxGraphModel dx="1560" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="hdr" value="阶段边界（Phase Boundary）5 选 1 决策树与聪明区（Smart Zone）守则" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="依据 ask-matt/PHASE-BOUNDARIES.md · 严格按优先级 1 → 5 判定；/compact 是最后兜底项，绝非默认首选" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1100" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sz-box" value="聪明区标尺（Smart Zone ≈ 150k tokens）" style="swimlane;startSize=30;rounded=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#0C4A6E;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="1440" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="sz-plan" value="规划三步（同窗不断窗）：/grill-with-docs → /to-spec → /to-tickets&#xa;保留一手决策推演，防止提前清窗导致大型 Spec 拉取截断或语义衰减" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E1B4B;" vertex="1" parent="sz-box">
+          <mxGeometry x="20" y="42" width="460" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sz-cut" value="到达规划→实施边界&#xa;强制 /clear" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#78350F;" vertex="1" parent="sz-box">
+          <mxGeometry x="520" y="42" width="170" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sz-exec" value="实施期（每票一清窗）：/implement #N（单票）或 /implement-spec（子代理隔离）&#xa;每张曳光弹工单在干净窗口开工；独立评审可选新窗跑 code-review 避免确认偏见" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;" vertex="1" parent="sz-box">
+          <mxGeometry x="730" y="42" width="510" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sz-retro" value="清窗前同窗收尾&#xa;/retro 沉淀环境" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#4C1D95;" vertex="1" parent="sz-box">
+          <mxGeometry x="1280" y="42" width="140" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sz1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=1.8;endArrow=block;endSize=8;" edge="1" parent="sz-box" source="sz-plan" target="sz-cut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sz2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.8;endArrow=block;endSize=8;" edge="1" parent="sz-box" source="sz-cut" target="sz-exec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sz3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=block;endSize=8;" edge="1" parent="sz-box" source="sz-exec" target="sz-retro">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d1" value="1. 仍在聪明区内&#xa;且下步需一手推演?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="80" y="270" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="选择 1：Continue（留在当前窗口）&#xa;唯一完整保留一手源（Primary Source）的方式&#xa;适用：grill → to-spec → to-tickets；单会话 grill → implement；排障后 /retro" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="280" width="1050" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d2" value="2. 产物已落盘&#xa;(Issue/文件/代码)&#xa;且不跨环境?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="选择 2：/clear（彻底清窗开新会话）&#xa;标准阶段切换动作：不带历史废料，让新窗口凭 Context Pointer（Issue # / 文件路径）满血加载&#xa;适用：to-tickets 后逐票 /implement；各张工单之间；独立 code-review 避确认偏见" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E1B4B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="410" width="1050" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d3" value="3. 需换 Harness /&#xa;换目录 / 转同事 /&#xa;中途分叉支线?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="80" y="530" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="选择 3：/handoff（极窄适用面的便携交接文档）&#xa;将未落盘的半截上下文蒸馏成单文件交接稿，仅用于 4 种跨界迁移：&#xa;① 切换 AI 工具 Harness  ② 跳去独立目录跑 prototype 或 /teach  ③ 移交同事  ④ 阶段中途拉出支线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#78350F;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="540" width="1050" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d4" value="4. 属于可隔离的&#xa;AFK 独立子任务?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#4C1D95;" vertex="1" parent="1">
+          <mxGeometry x="80" y="660" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="选择 4：Subagent（派生全新独立上下文子代理）&#xa;主窗口零污染，子代理在独立窗口啃完大体积资料/并行写代码后只回传精炼摘要与路径指针&#xa;适用：research 后台查资料、code-review 双轴并行、/implement-spec 多 Worktree 并发实现" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#4C1D95;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="670" width="1050" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a5" value="选择 5（兜底默认项）：/compact（上下文压缩摘要）&#xa;仅当前 4 项都不成立（到达阶段边界且上下文仍相关、未换界，但已逼近聪明区上限）时被动使用；压缩产物属于有损二手源，严禁逢步必 compact" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#991B1B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="790" width="1050" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ed1y" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#047857;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed1n" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2y" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#3730A3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2n" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3y" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#B45309;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3n" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=1.8;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed4y" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#6D28D9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed4n" value="均不满足（兜底）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#B91C1C;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d4" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

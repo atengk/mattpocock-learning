@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="official-workflow-topology" name="Official Workflow Topology">
+    <mxGraphModel dx="1600" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="950" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="mattpocock/skills v1.3.2 官方全景拓扑：1 主干 + 3 匝道 + 1 周期养护 + 底层双词表" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="依据 ask-matt/SKILL.md 与 PHASE-BOUNDARIES.md · 并非线性大瀑布，而是按会话容量（聪明区 ~150k tokens）与问题入口灵活编排" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1100" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" value="图例说明" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#334155;container=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="20" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="主干流 (Main Flow)" style="rounded=1;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#1E1B4B;" vertex="1" parent="legend">
+          <mxGeometry x="10" y="34" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="汇入匝道 (On-ramp)" style="rounded=1;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#78350F;" vertex="1" parent="legend">
+          <mxGeometry x="126" y="34" width="108" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="底层词表 / 独立工具" style="rounded=1;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#4C1D95;" vertex="1" parent="legend">
+          <mxGeometry x="242" y="34" width="108" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane-main" value="主干流（Main Flow：Idea → Ship）" style="swimlane;startSize=32;align=left;spacingLeft=16;rounded=1;fillColor=#F8FAFC;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#312E81;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="1480" height="295" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m-idea" value="模糊想法 / 需求&#xa;入口路由 /ask-matt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="lane-main">
+          <mxGeometry x="20" y="105" width="145" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-grill" value="/grill-with-docs&#xa;需求拷打 + 沉淀词汇/ADR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="lane-main">
+          <mxGeometry x="205" y="105" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="m-proto" value="聊不清？/handoff 绕道&#xa;prototype (独立分支) → 返回" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.5;dashed=1;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#0C4A6E;" vertex="1" parent="lane-main">
+          <mxGeometry x="195" y="215" width="200" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m-dec" value="单会话 Smart Zone&#xa;(~150k) 能搞定?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#78350F;" vertex="1" parent="lane-main">
+          <mxGeometry x="430" y="90" width="170" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m-direct" value="同窗直接 Continue&#xa;/implement (跳过 Spec/Tickets)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#065F46;" vertex="1" parent="lane-main">
+          <mxGeometry x="660" y="48" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m-spec" value="/to-spec&#xa;同窗综合规格 + 前置定 Seam" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="lane-main">
+          <mxGeometry x="645" y="185" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="m-tickets" value="/to-tickets&#xa;同窗拆曳光弹切片 + 阻塞边" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="lane-main">
+          <mxGeometry x="910" y="185" width="180" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="m-impl" value="/clear 新窗消费前沿&#xa;/implement (单票) 或&#xa;/implement-spec (多Worktree)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#065F46;" vertex="1" parent="lane-main">
+          <mxGeometry x="1120" y="115" width="200" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="m-ship" value="pr + /retro&#xa;风险单/双向门&#xa;环境复利瘦身" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#047857;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#064E3B;" vertex="1" parent="lane-main">
+          <mxGeometry x="1350" y="115" width="110" height="78" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-m1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-idea" target="m-grill"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-grill" target="m-dec"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-proto" value="双程往返" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284C7;strokeWidth=1.5;dashed=1;startArrow=block;startSize=6;endArrow=block;endSize=6;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#0369A1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-grill" target="m-proto"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-yes" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#047857;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-dec" target="m-direct"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-no" value="否（跨会话）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#3730A3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-dec" target="m-spec"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-st" value="同窗不断窗" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#4338CA;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-spec" target="m-tickets"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-ti" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-tickets" target="m-impl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-ds" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-direct" target="m-ship"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-m-is" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=2;endArrow=block;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-main" source="m-impl" target="m-ship"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="lane-ramps" value="3 条汇入匝道（On-ramps）+ 1 条周期养护（Codebase Health）" style="swimlane;startSize=32;align=right;spacingRight=18;rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#78350F;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="505" width="1480" height="195" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r-wayfinder" value="匝道 1：/wayfinder（迷雾大项目探路）&#xa;超单会话迷雾 → 建 Map 与决策票&#xa;并发 research 烧票 → 逐票消雾&#xa;★ 严禁写代码/打 ready-for-agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-ramps">
+          <mxGeometry x="30" y="48" width="330" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="r-triage" value="匝道 2：/triage（外来工单 / 外部 PR）&#xa;仅处理他人提交的原始 Issue/PR&#xa;查重 + .out-of-scope + 先复现后写 Brief&#xa;★ 严禁拿自己 /to-tickets 建的票跑 triage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-ramps">
+          <mxGeometry x="390" y="48" width="340" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="r-bug" value="匝道 3：diagnosing-bugs（疑难排障）&#xa;6 阶段强门禁：先造必红闭环再读代码&#xa;最小化 → 3-5 排序假设 → [DEBUG] 探针&#xa;★ 修完同窗接 /retro（已取消自动转架构）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-ramps">
+          <mxGeometry x="760" y="48" width="340" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="r-health" value="周期养护：/improve-codebase-architecture&#xa;按 git 热点扫描浅模块 → 生成离线 HTML 报告&#xa;选单项拷打 + Design It Twice 方案对比&#xa;★ 全程不改代码，产出新 Idea 回流主干" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-ramps">
+          <mxGeometry x="1130" y="48" width="320" height="122" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e-r1" value="清图后 /to-spec #map 坍缩" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;dashed=1;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="r-wayfinder" target="m-spec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="235" y="432" />
+              <mxPoint x="739" y="432" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r2" value="打标 ready-for-agent 汇入" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=1.8;dashed=1;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="r-triage" target="m-impl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="634" y="458" />
+              <mxPoint x="1260" y="458" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-r3" value="修完同窗复盘" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.8;dashed=1;endArrow=block;endSize=8;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="r-bug" target="m-ship">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="484" />
+              <mxPoint x="1445" y="484" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="lane-base" value="底层双词汇层（Vocabulary Underneath）与独立情境工具（Standalone Tools）" style="swimlane;startSize=32;align=left;spacingLeft=16;rounded=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#4C1D95;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="735" width="1480" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b-domain" value="domain-modeling（业务词汇层）&#xa;维护 GLOSSARY.md + 三门禁克制 ADR&#xa;由 grill-with-docs / triage / wayfinder / 架构巡检调用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-base">
+          <mxGeometry x="30" y="50" width="380" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="b-design" value="codebase-design（深模块设计词表）&#xa;深模块 / Seam / Adapter / Leverage / Locality&#xa;★ 纯参考无流程护栏，严禁当独立驱动器直接跑" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-base">
+          <mxGeometry x="440" y="50" width="380" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="b-tools" value="随时切入的独立情境工具（不占主干固定工序）&#xa;• /wait-what（听不懂黑话当场重述）  • /to-questionnaire（问外部业务方）&#xa;• research（后台一手源调研）  • /grill-me（无仓库纯构思）&#xa;• /teach（独立学习目录 + /handoff 跳出）  • wizard（本地盲输密钥向导）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=12;" vertex="1" parent="lane-base">
+          <mxGeometry x="850" y="50" width="600" height="96" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

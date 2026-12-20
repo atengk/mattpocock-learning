@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="four-failure-modes-vs-skills" name="Four Failure Modes vs Skills">
+    <mxGraphModel dx="1560" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="860" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="t1" value="AI 编程四大高频翻车痛点 vs mattpocock/skills（v1.3.2）精准解药" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1100" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="依据上游 README.md 与工程技能设计动机 · 每一组技能组合都针对一个真实工程失效模式，而非堆砌流程仪式感" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1100" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col-bad" value="翻车痛点（无工程护栏的盲目 Vibe Coding）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="440" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="col-fix" value="核心解药（v1.3.2 技能组合与纪律）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="550" y="105" width="460" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="col-out" value="工程收益（可验证的交付结果）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="105" width="400" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p1" value="痛点 1：需求模糊直接开写，术语全靠猜&#xa;• 边写边改需求，同个概念起 3 个别名（Coupon/Promo/Voucher）&#xa;• 大项目一片迷雾，写到一半才推翻底层设计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="175" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="/grill-with-docs + domain-modeling + /wayfinder&#xa;• 写代码前沿设计树前沿逐轮追问，后台自动查事实&#xa;• 实时沉淀 GLOSSARY.md 与三门禁 ADR&#xa;• 跨会话迷雾用 /wayfinder 先烧决策票 + prototype 证伪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="550" y="175" width="460" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" value="零猜想开工，术语 100% 对齐&#xa;• 人机共用统一领域词汇，沟通更短更准&#xa;• 不可逆决策有 ADR 护航，后续会话不再反复推翻" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="175" width="400" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2" value="痛点 2：单窗口塞爆上下文，越写越糊涂&#xa;• 超过聪明区（~150k tokens）后遗忘早期约定、频发幻觉&#xa;• 水平分层拆任务（先写全表再写全接口），半途无法验收" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="聪明区标尺 + /to-spec + /to-tickets + 阶段边界&#xa;• 单会话小活直接 Continue 到 /implement 跳过冗余文档&#xa;• 跨会话需求同窗产出 Spec + 曳光弹垂直切片与原生阻塞边&#xa;• 实施期严格 /clear 逐票开新窗，或 /implement-spec 多 Worktree" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="550" y="340" width="460" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="永远在满血聪明区内交付可运行切片&#xa;• 每张工单独立可测、可 Demo，随时安全停机交接&#xa;• 多票并发互不覆盖 Git 工作区，大幅提速交付" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="340" width="400" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p3" value="痛点 3：浅模块层层透传，测试脆弱一改就红&#xa;• 生成 5 层空壳包装（Facade→Manager→Helper→Repo）&#xa;• 单测疯狂 Mock 内部实现或复算被测公式，毫无防护力" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="505" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="codebase-design + tdd + /improve-codebase-architecture + code-review&#xa;• 前置确认最高层公共接缝（Seam），测试只断言外部行为&#xa;• 定期扫描热点浅模块出离线 HTML 报告 + Design It Twice&#xa;• 重构移交独立 code-review（Standards + Spec + Fowler 12 坏味道）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="550" y="505" width="460" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" value="深模块高杠杆 + 重构零脆断测试&#xa;• 极简公共接口隐藏复杂不变量，双适配器验证真实接缝&#xa;• 独立双轴评审消除自我确认偏见，代码越演进越整洁" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="505" width="400" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p4" value="痛点 4：修 Bug 全靠拍脑袋，同类坑周周踩&#xa;• 不复现就改代码，修完顺手留一堆临时调试日志&#xa;• 踩完坑把所有教训全堆进 AGENTS.md，把指令文档塞成臃肿废纸" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="670" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="diagnosing-bugs（6 阶段门禁）+ /retro + writing-for-agents&#xa;• 未造出秒级必红反馈闭环前，严禁读代码瞎猜根因&#xa;• 最小化 → 3-5 可证伪假设 → [DEBUG] 单变量插桩 → 回归锁死&#xa;• 清窗前 /retro：机械规则进 Linter/CI，判断类进标准文档，AGENTS.md 瘦身" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#1E293B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="550" y="670" width="460" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" value="确定性根因定位 + 越用越强的环境复利&#xa;• 每个疑难 Bug 沉淀为永久防回归测试与确定性工具防线&#xa;• Agent 导航文档保持精瘦高信噪比，后续会话更省 Token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#065F46;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="670" width="400" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="p1" target="s1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="s1" target="o1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="p2" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="s2" target="o2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="p3" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="s3" target="o3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="p4" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endSize=8;" edge="1" parent="1" source="s4" target="o4"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
