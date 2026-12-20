@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>履约订单与优惠券叠加状态机原型 | /prototype 零 CDN 逻辑演示</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-text: #3730a3;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-muted: #1e293b;
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #273549;
+        --border-strong: #3b4d66;
+        --accent: #818cf8;
+        --accent-hover: #6366f1;
+        --accent-soft: rgba(99, 102, 241, 0.16);
+        --accent-text: #c7d2fe;
+        --ok-bg: rgba(16, 185, 129, 0.15);
+        --ok-border: #34d399;
+        --ok-text: #6ee7b7;
+        --warn-bg: rgba(245, 158, 11, 0.15);
+        --warn-border: #fbbf24;
+        --warn-text: #fde68a;
+        --err-bg: rgba(239, 68, 68, 0.16);
+        --err-border: #f87171;
+        --err-text: #fca5a5;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #273549;
+      --border-strong: #3b4d66;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #c7d2fe;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --ok-border: #34d399;
+      --ok-text: #6ee7b7;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-border: #f87171;
+      --err-text: #fca5a5;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    :where(button, summary):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    header.proto-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .question-box {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 820px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-block-size: 36px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn.danger {
+      border-color: var(--err-border);
+      color: var(--err-text);
+      background: var(--err-bg);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Live Outcome Banner */
+    .outcome-banner {
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .outcome-banner.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .outcome-banner.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+    .outcome-title { font-weight: 800; }
+    .outcome-detail { font-size: 13px; opacity: 0.95; }
+
+    /* Order Lifecycle Stepper */
+    .stepper-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .state-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: "Cascadia Mono", "Consolas", "Microsoft YaHei UI", monospace;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+    .state-pill.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .state-pill.terminal-cancel.active {
+      border-color: var(--warn-border);
+      background: var(--warn-border);
+      color: #111827;
+    }
+    .state-pill.terminal-refund.active {
+      border-color: var(--err-border);
+      background: var(--err-border);
+      color: #ffffff;
+    }
+    .arrow-sep {
+      color: var(--text-muted);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    /* Monetary & State Metrics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .kpi.changed {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      margin-top: 3px;
+      font-size: 19px;
+      font-weight: 800;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      color: var(--text);
+    }
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Wallet Coupon Strip */
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .coupon-chip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .coupon-chip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .coupon-id {
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+    .status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+    }
+    .status-tag.AVAILABLE { background: var(--ok-bg); color: var(--ok-text); }
+    .status-tag.LOCKED { background: var(--warn-bg); color: var(--warn-text); }
+    .status-tag.REDEEMED { background: var(--accent-soft); color: var(--accent-text); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .action-group {
+      margin-bottom: 14px;
+    }
+    .action-group:last-child { margin-bottom: 0; }
+    .group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .btn-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Accessible Tabs (Modern Web Guidance) */
+    .tablist {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: none;
+      position: relative;
+      min-block-size: 40px;
+      padding: 8px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .tabpanel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scenario-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      min-block-size: 42px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .step-btn.current {
+      border-color: var(--accent);
+      border-width: 2px;
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .step-btn.done {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .step-btn.done .step-badge {
+      background: var(--ok-border);
+      color: #ffffff;
+    }
+    .step-btn.current .step-badge {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Audit Log + Raw State Snapshot */
+    .log-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .log-list li.err { color: var(--err-text); }
+    .log-list li.ok { color: var(--ok-text); }
+
+    details.raw-snapshot {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    details.raw-snapshot summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    details.raw-snapshot pre {
+      margin: 8px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-family: "Cascadia Mono", "Consolas", monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="proto-header">
+      <div class="head-row">
+        <div>
+          <span class="eyebrow">/prototype 逻辑原型 · 抛弃式交互沙盘 · 100% 零外部 CDN</span>
+          <h1>履约订单（7 状态机）与优惠券叠加计价原型</h1>
+          <p class="question-box">
+            <strong>原型验证问题：</strong>当一笔履约订单在 7 个状态间流转、且买家叠加使用平台满减券（最多 1 张）与店铺直减券（最多 1 张）时，支付前撤单自动释券、支付后禁撤仅退款、非本人/同类型券拦截及超额优惠零元兜底等边界组合，是否每一步都符合业务直觉？
+          </p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="themeBtn" class="btn" aria-pressed="false">切换深浅主题</button>
+          <button type="button" id="resetBtn" class="btn primary">重置初始状态</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Current State Surface -->
+    <section class="card" aria-labelledby="state-heading">
+      <h2>
+        <span id="state-heading">实时状态面板（Current State）</span>
+        <span class="card-sub">每次点击后实时重绘并高亮变更字段 · 金额内部全部采用整数分（零浮点误差）</span>
+      </h2>
+
+      <div id="outcomeBanner" class="outcome-banner" role="status" aria-live="polite">
+        <span class="outcome-title">等待操作</span>
+        <span class="outcome-detail">请点击下方“自由操作区”任意按钮，或切换到“引导式验证场景”按步骤演练。</span>
+      </div>
+
+      <div id="stepper" class="stepper-wrap" aria-label="订单状态机进度"></div>
+
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="group-title">买家用户券实例状态（UserCoupon · 观察 AVAILABLE → LOCKED → REDEEMED / 撤单释放）</div>
+      <div id="walletGrid" class="wallet-grid"></div>
+
+      <div class="group-title">状态跃迁与规则审计日志（最新在前）</div>
+      <ol id="auditLog" class="log-list"></ol>
+
+      <details class="raw-snapshot">
+        <summary>展开完整不可变状态快照（JSON · 供开发者对照领域模型字段）</summary>
+        <pre id="rawJson"></pre>
+      </details>
+    </section>
+
+    <main class="two-col">
+      <!-- 2. Guided Walkthroughs (Accessible Tabbed Scenarios) -->
+      <section class="card" aria-labelledby="guided-heading">
+        <h2>
+          <span id="guided-heading">引导式场景演练（Guided Walkthroughs）</span>
+          <span class="card-sub">切换标签页会自动重置为该场景初始态</span>
+        </h2>
+
+        <div id="scenarioTablist" class="tablist" role="tablist" aria-label="引导式验证场景">
+          <button type="button" role="tab" id="tab-happy" aria-selected="true" class="tab-btn" data-scenario="happy">1. 正常叠加履约</button>
+          <button type="button" role="tab" id="tab-cancel-refund" aria-selected="false" tabindex="-1" class="tab-btn" data-scenario="cancelRefund">2. 撤单释券 vs 退款</button>
+          <button type="button" role="tab" id="tab-illegal" aria-selected="false" tabindex="-1" class="tab-btn" data-scenario="illegal">3. 违规叠加与越级拦截</button>
+          <button type="button" role="tab" id="tab-zero-floor" aria-selected="false" tabindex="-1" class="tab-btn" data-scenario="zeroFloor">4. 零元兜底保护</button>
+        </div>
+
+        <div role="tabpanel" id="panel-happy" aria-labelledby="tab-happy" data-panel="happy">
+          <div class="tabpanel-inner"></div>
+        </div>
+        <div role="tabpanel" id="panel-cancel-refund" aria-labelledby="tab-cancel-refund" data-panel="cancelRefund" hidden>
+          <div class="tabpanel-inner"></div>
+        </div>
+        <div role="tabpanel" id="panel-illegal" aria-labelledby="tab-illegal" data-panel="illegal" hidden>
+          <div class="tabpanel-inner"></div>
+        </div>
+        <div role="tabpanel" id="panel-zero-floor" aria-labelledby="tab-zero-floor" data-panel="zeroFloor" hidden>
+          <div class="tabpanel-inner"></div>
+        </div>
+      </section>
+
+      <!-- 3. Free-Play Action Buttons -->
+      <section class="card" aria-labelledby="freeplay-heading">
+        <h2>
+          <span id="freeplay-heading">自由操作区（Free-Play Controls）</span>
+          <span class="card-sub">随时以任意顺序点击，主动试探非法流转</span>
+        </h2>
+
+        <div class="action-group">
+          <div class="group-title">一、下单建单（FulfillmentOrder）</div>
+          <div class="btn-wrap">
+            <button type="button" class="btn primary" data-action="CREATE_ORDER" data-cents="24000" data-label="标准订单 240.00">下单建单（¥240.00）</button>
+            <button type="button" class="btn" data-action="CREATE_ORDER" data-cents="2500" data-label="小额订单 25.00">下单建单（¥25.00 · 测零元兜底）</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <div class="group-title">二、叠加用户券实例（CouponPricingSeam）</div>
+          <div class="btn-wrap">
+            <button type="button" class="btn" data-action="APPLY_COUPON" data-coupon="UC-PLAT-200">用平台券 满200减30</button>
+            <button type="button" class="btn" data-action="APPLY_COUPON" data-coupon="UC-STORE-15">用店铺券 直减15</button>
+            <button type="button" class="btn" data-action="APPLY_COUPON" data-coupon="UC-STORE-50">用店铺大额券 直减50</button>
+            <button type="button" class="btn danger" data-action="APPLY_COUPON" data-coupon="UC-PLAT-100">尝试再叠第 2 张平台券</button>
+            <button type="button" class="btn danger" data-action="APPLY_COUPON" data-coupon="UC-FOREIGN-BOB">尝试用他人券（Bob）</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <div class="group-title">三、正向履约状态机（CREATED → COMPLETED）</div>
+          <div class="btn-wrap">
+            <button type="button" class="btn primary" data-action="PAY_ORDER">支付订单（锁券→核销）</button>
+            <button type="button" class="btn" data-action="ALLOCATE_ORDER">占库锁定（ALLOCATED）</button>
+            <button type="button" class="btn" data-action="SHIP_ORDER">出库发货（SHIPPED）</button>
+            <button type="button" class="btn" data-action="COMPLETE_ORDER">确认签收（COMPLETED）</button>
+          </div>
+        </div>
+
+        <div class="action-group">
+          <div class="group-title">四、逆向终止分支（撤单释券 vs 全额退款）</div>
+          <div class="btn-wrap">
+            <button type="button" class="btn" data-action="CANCEL_BEFORE_PAYMENT">支付前撤单（自动释券）</button>
+            <button type="button" class="btn danger" data-action="FULL_REFUND">支付后全额退款（REFUNDED）</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      mattpocock-learning · 基于 mattpocock/skills v1.3.2 <code>/prototype</code> 逻辑分支规范构建 · 纯逻辑模块与页面解耦 · 100% 离线零外部 CDN
+    </footer>
+  </div>
+
+  <!-- Pure Portable Domain Logic Module (Zero DOM / Window Coupling) -->
+  <script id="pure-domain-module">
+    const OrderCouponMachine = (function () {
+      const BUYER = 'buyer-alice';
+
+      function formatYuan(cents) {
+        return '¥' + (cents / 100).toFixed(2);
+      }
+
+      function createInitialWallet() {
+        return [
+          {
+            id: 'UC-PLAT-200',
+            name: '平台满减券（满200减30）',
+            type: 'PLATFORM_THRESHOLD',
+            thresholdCents: 20000,
+            faceValueCents: 3000,
+            owner: BUYER,
+            status: 'AVAILABLE'
+          },
+          {
+            id: 'UC-PLAT-100',
+            name: '平台满减券（满100减15）',
+            type: 'PLATFORM_THRESHOLD',
+            thresholdCents: 10000,
+            faceValueCents: 1500,
+            owner: BUYER,
+            status: 'AVAILABLE'
+          },
+          {
+            id: 'UC-STORE-15',
+            name: '店铺直减券（无门槛减15）',
+            type: 'STORE_INSTANT',
+            thresholdCents: 0,
+            faceValueCents: 1500,
+            owner: BUYER,
+            status: 'AVAILABLE'
+          },
+          {
+            id: 'UC-STORE-50',
+            name: '店铺直减券（无门槛减50）',
+            type: 'STORE_INSTANT',
+            thresholdCents: 0,
+            faceValueCents: 5000,
+            owner: BUYER,
+            status: 'AVAILABLE'
+          },
+          {
+            id: 'UC-FOREIGN-BOB',
+            name: '他人归属券（Bob · 满100减20）',
+            type: 'PLATFORM_THRESHOLD',
+            thresholdCents: 10000,
+            faceValueCents: 2000,
+            owner: 'buyer-bob',
+            status: 'AVAILABLE'
+          }
+        ];
+      }
+
+      function createInitialState() {
+        return {
+          buyerId: BUYER,
+          orderId: null,
+          status: 'NONE',
+          originalCents: 0,
+          totalDiscountCents: 0,
+          payableCents: 0,
+          appliedCouponIds: [],
+          couponReleased: false,
+          redemptions: [],
+          wallet: createInitialWallet(),
+          logs: []
+        };
+      }
+
+      function cloneState(state) {
+        return {
+          ...state,
+          appliedCouponIds: [...state.appliedCouponIds],
+          redemptions: state.redemptions.map(r => ({ ...r })),
+          wallet: state.wallet.map(c => ({ ...c })),
+          logs: state.logs.map(l => ({ ...l }))
+        };
+      }
+
+      function pushLog(next, ok, message) {
+        next.logs.unshift({ ok, message });
+        if (next.logs.length > 20) next.logs.pop();
+      }
+
+      function reject(state, title, detail) {
+        const next = cloneState(state);
+        pushLog(next, false, '[拦截] ' + title + '：' + detail);
+        return { nextState: next, outcome: { ok: false, title, detail, changedFields: [] } };
+      }
+
+      function dispatch(state, action) {
+        const next = cloneState(state);
+
+        if (action.type === 'RESET') {
+          const fresh = createInitialState();
+          pushLog(fresh, true, '已重置至初始状态（尚未建单，全部用户券恢复 AVAILABLE）。');
+          return {
+            nextState: fresh,
+            outcome: { ok: true, title: '状态已重置', detail: '可以重新建单或选择引导式场景演练。', changedFields: ['status', 'payable'] }
+          };
+        }
+
+        if (action.type === 'CREATE_ORDER') {
+          const fresh = createInitialState();
+          fresh.orderId = 'ORD-' + String(Math.floor(100000 + Math.random() * 900000));
+          fresh.status = 'CREATED';
+          fresh.originalCents = action.originalCents;
+          fresh.totalDiscountCents = 0;
+          fresh.payableCents = action.originalCents;
+          const detail = '创建履约订单 ' + fresh.orderId + '，商品原价 ' + formatYuan(action.originalCents) + '，状态进入 CREATED。';
+          pushLog(fresh, true, detail);
+          return {
+            nextState: fresh,
+            outcome: { ok: true, title: '建单成功（CREATED）', detail, changedFields: ['status', 'original', 'payable'] }
+          };
+        }
+
+        if (next.status === 'NONE') {
+          return reject(state, '尚未建单', '请先点击“下单建单”创建一笔处于 CREATED 状态的履约订单。');
+        }
+
+        if (action.type === 'APPLY_COUPON') {
+          if (next.status !== 'CREATED') {
+            return reject(state, '非待支付状态禁止挂券', '当前订单状态为 ' + next.status + '，仅 CREATED 状态允许叠加优惠券。');
+          }
+          const coupon = next.wallet.find(c => c.id === action.couponId);
+          if (!coupon) {
+            return reject(state, '用户券不存在', '未找到用户券实例 ' + action.couponId + '。');
+          }
+          if (coupon.owner !== next.buyerId) {
+            return reject(state, '越权用券拦截（NOT_OWNER）', coupon.id + ' 归属买家 ' + coupon.owner + '，当前买家为 ' + next.buyerId + '。');
+          }
+          if (next.appliedCouponIds.includes(coupon.id)) {
+            return reject(state, '重复提交拦截（DUPLICATE_COUPON）', coupon.id + ' 已绑定在当前订单中。');
+          }
+          if (coupon.status !== 'AVAILABLE') {
+            return reject(state, '券状态不可用（COUPON_UNAVAILABLE）', coupon.id + ' 当前状态为 ' + coupon.status + '。');
+          }
+          if (next.originalCents < coupon.thresholdCents) {
+            return reject(
+              state,
+              '未达使用门槛（THRESHOLD_NOT_MET）',
+              '订单原价 ' + formatYuan(next.originalCents) + ' 低于门槛 ' + formatYuan(coupon.thresholdCents) + '。'
+            );
+          }
+          const appliedObjects = next.appliedCouponIds.map(id => next.wallet.find(c => c.id === id));
+          const sameType = appliedObjects.find(c => c && c.type === coupon.type);
+          if (sameType) {
+            return reject(
+              state,
+              '同类型不可叠加（STACKING_LIMIT_EXCEEDED）',
+              '已使用同类型券 ' + sameType.id + '；规则限定最多 1 张平台满减券 + 1 张店铺直减券。'
+            );
+          }
+
+          coupon.status = 'LOCKED';
+          next.appliedCouponIds.push(coupon.id);
+          const rawDiscount = next.appliedCouponIds.reduce((sum, id) => {
+            const item = next.wallet.find(c => c.id === id);
+            return sum + (item ? item.faceValueCents : 0);
+          }, 0);
+          const floored = rawDiscount > next.originalCents;
+          next.totalDiscountCents = floored ? next.originalCents : rawDiscount;
+          next.payableCents = Math.max(0, next.originalCents - next.totalDiscountCents);
+
+          const detail = '已锁定 ' + coupon.id + '（' + coupon.name + '）；有效优惠 ' + formatYuan(next.totalDiscountCents) +
+            '，实付 ' + formatYuan(next.payableCents) + (floored ? '（已触发零元兜底保护！）' : '。');
+          pushLog(next, true, detail);
+          return {
+            nextState: next,
+            outcome: {
+              ok: true,
+              title: floored ? '用券成功并触发零元兜底（0.00）' : '用券叠加成功',
+              detail,
+              changedFields: ['discount', 'payable', 'coupons']
+            }
+          };
+        }
+
+        if (action.type === 'PAY_ORDER') {
+          if (next.status !== 'CREATED') {
+            return reject(state, '非法支付跃迁', '仅 CREATED 状态允许支付，当前状态为 ' + next.status + '。');
+          }
+          next.status = 'PAID';
+          for (const id of next.appliedCouponIds) {
+            const c = next.wallet.find(item => item.id === id);
+            if (c) {
+              c.status = 'REDEEMED';
+              next.redemptions.push({
+                redemptionId: 'RDM-' + id,
+                userCouponId: id,
+                orderId: next.orderId,
+                amount: formatYuan(c.faceValueCents)
+              });
+            }
+          }
+          const detail = '支付成功（CREATED → PAID），实付 ' + formatYuan(next.payableCents) +
+            (next.appliedCouponIds.length > 0 ? '，锁定券同步核销为 REDEEMED。' : '。');
+          pushLog(next, true, detail);
+          return {
+            nextState: next,
+            outcome: { ok: true, title: '支付成功（PAID）', detail, changedFields: ['status', 'coupons'] }
+          };
+        }
+
+        if (action.type === 'ALLOCATE_ORDER') {
+          if (next.status !== 'PAID') {
+            return reject(state, '禁止越级占库', '必须先完成支付（PAID），当前状态为 ' + next.status + '。');
+          }
+          next.status = 'ALLOCATED';
+          const detail = '库存占库锁定完成（PAID → ALLOCATED）。';
+          pushLog(next, true, detail);
+          return { nextState: next, outcome: { ok: true, title: '占库锁定（ALLOCATED）', detail, changedFields: ['status'] } };
+        }
+
+        if (action.type === 'SHIP_ORDER') {
+          if (next.status !== 'ALLOCATED') {
+            return reject(state, '禁止越级发货', '必须处于 ALLOCATED 状态才允许出库发货，当前状态为 ' + next.status + '。');
+          }
+          next.status = 'SHIPPED';
+          const detail = '商品已出库发货（ALLOCATED → SHIPPED）。';
+          pushLog(next, true, detail);
+          return { nextState: next, outcome: { ok: true, title: '出库发货（SHIPPED）', detail, changedFields: ['status'] } };
+        }
+
+        if (action.type === 'COMPLETE_ORDER') {
+          if (next.status !== 'SHIPPED') {
+            return reject(state, '禁止越级签收', '必须处于 SHIPPED 状态才允许确认签收，当前状态为 ' + next.status + '。');
+          }
+          next.status = 'COMPLETED';
+          const detail = '买家已确认签收，订单进入终态 COMPLETED（此后不可退款）。';
+          pushLog(next, true, detail);
+          return { nextState: next, outcome: { ok: true, title: '履约完结（COMPLETED）', detail, changedFields: ['status'] } };
+        }
+
+        if (action.type === 'CANCEL_BEFORE_PAYMENT') {
+          if (next.status !== 'CREATED') {
+            const hint = ['PAID', 'ALLOCATED', 'SHIPPED'].includes(next.status)
+              ? '订单已支付，请改走“支付后全额退款（refund）”分支。'
+              : '当前状态 ' + next.status + ' 不可撤单。';
+            return reject(state, '禁止支付后撤单', hint);
+          }
+          next.status = 'CANCELLED';
+          const releasedIds = [];
+          for (const id of next.appliedCouponIds) {
+            const c = next.wallet.find(item => item.id === id);
+            if (c && c.status === 'LOCKED') {
+              c.status = 'AVAILABLE';
+              releasedIds.push(id);
+            }
+          }
+          next.couponReleased = releasedIds.length > 0;
+          const detail = releasedIds.length > 0
+            ? '支付前撤单成功（CREATED → CANCELLED），已自动释放锁定券 ' + releasedIds.join(', ') + ' 恢复为 AVAILABLE。'
+            : '支付前撤单成功（CREATED → CANCELLED），无绑定锁定券需释放。';
+          pushLog(next, true, detail);
+          return {
+            nextState: next,
+            outcome: { ok: true, title: '支付前撤单并释券（CANCELLED）', detail, changedFields: ['status', 'coupons'] }
+          };
+        }
+
+        if (action.type === 'FULL_REFUND') {
+          if (!['PAID', 'ALLOCATED', 'SHIPPED'].includes(next.status)) {
+            const hint = next.status === 'CREATED'
+              ? '未支付订单禁止走退款，请改用“支付前撤单（cancelBeforePayment）”。'
+              : '当前状态 ' + next.status + ' 不允许全额退款。';
+            return reject(state, '当前状态禁止退款', hint);
+          }
+          const from = next.status;
+          next.status = 'REFUNDED';
+          const detail = '全额退款完成（' + from + ' → REFUNDED 终态），退回实付金额 ' + formatYuan(next.payableCents) + '。';
+          pushLog(next, true, detail);
+          return {
+            nextState: next,
+            outcome: { ok: true, title: '全额退款完成（REFUNDED）', detail, changedFields: ['status'] }
+          };
+        }
+
+        return reject(state, '未知动作', '不支持的操作类型：' + String(action.type));
+      }
+
+      return { createInitialState, dispatch, formatYuan };
+    })();
+  </script>
+
+  <!-- Thin Throwaway UI Shell (Calls into OrderCouponMachine only) -->
+  <script id="prototype-shell">
+    (function () {
+      const SCENARIOS = {
+        happy: {
+          desc: '验证标准正向履约：下单 ¥240.00，合法叠加 1 张平台满减券（减 ¥30）+ 1 张店铺直减券（减 ¥15），支付时锁定券同步核销为 REDEEMED，最终一路签收至 COMPLETED。',
+          steps: [
+            { label: '步骤 1：创建 ¥240.00 履约订单（CREATED）', action: { type: 'CREATE_ORDER', originalCents: 24000 } },
+            { label: '步骤 2：锁定平台满减券 UC-PLAT-200（满 200 减 30）', action: { type: 'APPLY_COUPON', couponId: 'UC-PLAT-200' } },
+            { label: '步骤 3：叠加店铺直减券 UC-STORE-15（减 15，实付 ¥195.00）', action: { type: 'APPLY_COUPON', couponId: 'UC-STORE-15' } },
+            { label: '步骤 4：支付订单（PAID，两张锁定券转为 REDEEMED）', action: { type: 'PAY_ORDER' } },
+            { label: '步骤 5：依次占库锁定（ALLOCATED）', action: { type: 'ALLOCATE_ORDER' } },
+            { label: '步骤 6：出库发货（SHIPPED）', action: { type: 'SHIP_ORDER' } },
+            { label: '步骤 7：确认签收（COMPLETED 终态）', action: { type: 'COMPLETE_ORDER' } }
+          ]
+        },
+        cancelRefund: {
+          desc: '验证最容易写混的逆向分叉：支付前撤单允许并自动释放 LOCKED 券回 AVAILABLE；支付后严禁再撤单，必须改走全额退款进入 REFUNDED 终态。',
+          steps: [
+            { label: '步骤 1：创建 ¥240.00 履约订单（CREATED）', action: { type: 'CREATE_ORDER', originalCents: 24000 } },
+            { label: '步骤 2：锁定平台满减券 UC-PLAT-200（状态变为 LOCKED）', action: { type: 'APPLY_COUPON', couponId: 'UC-PLAT-200' } },
+            { label: '步骤 3：执行支付前撤单 → 观察券自动释放回 AVAILABLE', action: { type: 'CANCEL_BEFORE_PAYMENT' } },
+            { label: '步骤 4：重新创建 ¥240.00 履约订单（CREATED）', action: { type: 'CREATE_ORDER', originalCents: 24000 } },
+            { label: '步骤 5：支付订单进入 PAID', action: { type: 'PAY_ORDER' } },
+            { label: '步骤 6：故意尝试支付前撤单 → 验证硬拦截并引导走退款', action: { type: 'CANCEL_BEFORE_PAYMENT' } },
+            { label: '步骤 7：改走支付后全额退款（PAID → REFUNDED）', action: { type: 'FULL_REFUND' } }
+          ]
+        },
+        illegal: {
+          desc: '集中拷打非法边界：拦截他人归属券、拦截第 2 张同类型平台券、拦截未支付直接发货的越级流转，确保所有不变量都在公共接缝被挡住。',
+          steps: [
+            { label: '步骤 1：建单 ¥240.00（CREATED）', action: { type: 'CREATE_ORDER', originalCents: 24000 } },
+            { label: '步骤 2：尝试使用他人券 UC-FOREIGN-BOB → 预期 NOT_OWNER 拦截', action: { type: 'APPLY_COUPON', couponId: 'UC-FOREIGN-BOB' } },
+            { label: '步骤 3：合法锁定第一张平台满减券 UC-PLAT-200', action: { type: 'APPLY_COUPON', couponId: 'UC-PLAT-200' } },
+            { label: '步骤 4：尝试叠加第二张平台券 UC-PLAT-100 → 预期 STACKING_LIMIT_EXCEEDED 拦截', action: { type: 'APPLY_COUPON', couponId: 'UC-PLAT-100' } },
+            { label: '步骤 5：未支付直接点发货 → 预期越级流转拦截', action: { type: 'SHIP_ORDER' } }
+          ]
+        },
+        zeroFloor: {
+          desc: '验证零元兜底保护（Zero-Floor Protection）：¥25.00 小额订单应用 ¥50.00 无门槛店铺直减券，总优惠截顶为 ¥25.00、实付精确锁定 ¥0.00 绝不为负。',
+          steps: [
+            { label: '步骤 1：创建 ¥25.00 小额订单（CREATED）', action: { type: 'CREATE_ORDER', originalCents: 2500 } },
+            { label: '步骤 2：尝试挂满 200 平台券 → 预期 THRESHOLD_NOT_MET 拦截', action: { type: 'APPLY_COUPON', couponId: 'UC-PLAT-200' } },
+            { label: '步骤 3：应用无门槛 ¥50.00 店铺直减券 → 触发零元兜底（优惠 ¥25.00，实付 ¥0.00）', action: { type: 'APPLY_COUPON', couponId: 'UC-STORE-50' } },
+            { label: '步骤 4：以 ¥0.00 实付完成支付核销（PAID）', action: { type: 'PAY_ORDER' } }
+          ]
+        }
+      };
+
+      const FORWARD_STATES = ['CREATED', 'PAID', 'ALLOCATED', 'SHIPPED', 'COMPLETED'];
+
+      let appState = OrderCouponMachine.createInitialState();
+      let lastOutcome = null;
+      let activeScenarioKey = 'happy';
+      let scenarioStepIndex = 0;
+
+      const outcomeBanner = document.getElementById('outcomeBanner');
+      const stepperEl = document.getElementById('stepper');
+      const kpiGridEl = document.getElementById('kpiGrid');
+      const walletGridEl = document.getElementById('walletGrid');
+      const auditLogEl = document.getElementById('auditLog');
+      const rawJsonEl = document.getElementById('rawJson');
+      const tablistEl = document.getElementById('scenarioTablist');
+      const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function clearEl(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderState() {
+        const changed = new Set(lastOutcome ? lastOutcome.changedFields : []);
+
+        // 1. Outcome Banner
+        clearEl(outcomeBanner);
+        outcomeBanner.className = 'outcome-banner' + (lastOutcome ? (lastOutcome.ok ? ' ok' : ' err') : '');
+        outcomeBanner.appendChild(el('span', 'outcome-title', lastOutcome ? lastOutcome.title : '等待操作'));
+        outcomeBanner.appendChild(el('span', 'outcome-detail', lastOutcome ? lastOutcome.detail : '点击自由操作区或引导场景步骤，即时查看状态跃迁。'));
+
+        // 2. Stepper
+        clearEl(stepperEl);
+        FORWARD_STATES.forEach((st, idx) => {
+          if (idx > 0) stepperEl.appendChild(el('span', 'arrow-sep', '→'));
+          const pill = el('span', 'state-pill' + (appState.status === st ? ' active' : ''), st);
+          stepperEl.appendChild(pill);
+        });
+        stepperEl.appendChild(el('span', 'arrow-sep', '｜'));
+        stepperEl.appendChild(el('span', 'state-pill terminal-cancel' + (appState.status === 'CANCELLED' ? ' active' : ''), 'CANCELLED'));
+        stepperEl.appendChild(el('span', 'state-pill terminal-refund' + (appState.status === 'REFUNDED' ? ' active' : ''), 'REFUNDED'));
+
+        // 3. KPI Cards
+        clearEl(kpiGridEl);
+        const kpis = [
+          {
+            key: 'status',
+            label: '当前订单状态',
+            val: appState.status,
+            note: appState.orderId ? '单号 ' + appState.orderId : '尚未创建订单'
+          },
+          {
+            key: 'original',
+            label: '商品原始金额',
+            val: OrderCouponMachine.formatYuan(appState.originalCents),
+            note: '整数分：' + appState.originalCents + ' cents'
+          },
+          {
+            key: 'discount',
+            label: '有效总优惠（截顶）',
+            val: OrderCouponMachine.formatYuan(appState.totalDiscountCents),
+            note: '已挂券：' + (appState.appliedCouponIds.length ? appState.appliedCouponIds.join(', ') : '无')
+          },
+          {
+            key: 'payable',
+            label: '最终实付（零元兜底）',
+            val: OrderCouponMachine.formatYuan(appState.payableCents),
+            note: appState.couponReleased ? '撤单已释放锁定券' : '绝不出现负金额'
+          }
+        ];
+        for (const item of kpis) {
+          const box = el('div', 'kpi' + (changed.has(item.key) ? ' changed' : ''));
+          box.appendChild(el('div', 'kpi-label', item.label));
+          box.appendChild(el('div', 'kpi-val', item.val));
+          box.appendChild(el('div', 'kpi-note', item.note));
+          kpiGridEl.appendChild(box);
+        }
+
+        // 4. Wallet Coupons
+        clearEl(walletGridEl);
+        for (const c of appState.wallet) {
+          const chip = el('div', 'coupon-chip');
+          const head = el('div', 'coupon-chip-head');
+          head.appendChild(el('span', 'coupon-id', c.id));
+          head.appendChild(el('span', 'status-tag ' + c.status, c.status));
+          chip.appendChild(head);
+          chip.appendChild(el('div', '', c.name));
+          chip.appendChild(el('div', 'card-sub', '归属：' + c.owner + ' · 面额 ' + OrderCouponMachine.formatYuan(c.faceValueCents)));
+          walletGridEl.appendChild(chip);
+        }
+
+        // 5. Audit Log
+        clearEl(auditLogEl);
+        if (appState.logs.length === 0) {
+          auditLogEl.appendChild(el('li', '', '暂无操作记录，点击任一按钮开始演练。'));
+        } else {
+          for (const entry of appState.logs) {
+            auditLogEl.appendChild(el('li', entry.ok ? 'ok' : 'err', entry.message));
+          }
+        }
+
+        // 6. Raw JSON
+        rawJsonEl.textContent = JSON.stringify({
+          orderId: appState.orderId,
+          status: appState.status,
+          originalAmount: OrderCouponMachine.formatYuan(appState.originalCents),
+          totalDiscount: OrderCouponMachine.formatYuan(appState.totalDiscountCents),
+          payableAmount: OrderCouponMachine.formatYuan(appState.payableCents),
+          appliedCouponIds: appState.appliedCouponIds,
+          couponReleased: appState.couponReleased,
+          redemptions: appState.redemptions
+        }, null, 2);
+      }
+
+      function renderScenarios() {
+        for (const panel of panels) {
+          const key = panel.getAttribute('data-panel');
+          const spec = SCENARIOS[key];
+          const inner = panel.querySelector('.tabpanel-inner');
+          clearEl(inner);
+
+          inner.appendChild(el('p', 'scenario-desc', spec.desc));
+
+          const list = el('ol', 'steps-list');
+          spec.steps.forEach((step, idx) => {
+            const li = document.createElement('li');
+            const isCurrent = key === activeScenarioKey && idx === scenarioStepIndex;
+            const isDone = key === activeScenarioKey && idx < scenarioStepIndex;
+            const btn = el('button', 'step-btn' + (isCurrent ? ' current' : (isDone ? ' done' : '')), '');
+            btn.type = 'button';
+            btn.appendChild(el('span', '', step.label));
+            btn.appendChild(el('span', 'step-badge', isDone ? '已执行' : (isCurrent ? '下一步' : '点击执行')));
+            btn.addEventListener('click', function () {
+              runAction(step.action);
+              if (idx >= scenarioStepIndex) {
+                scenarioStepIndex = idx + 1;
+              }
+              renderScenarios();
+            });
+            li.appendChild(btn);
+            list.appendChild(li);
+          });
+          inner.appendChild(list);
+
+          const resetRow = el('div', 'btn-wrap');
+          const restartBtn = el('button', 'btn', '重置本场景重新走查');
+          restartBtn.type = 'button';
+          restartBtn.addEventListener('click', function () {
+            scenarioStepIndex = 0;
+            runAction({ type: 'RESET' });
+            renderScenarios();
+          });
+          resetRow.appendChild(restartBtn);
+          inner.appendChild(resetRow);
+        }
+      }
+
+      function runAction(action) {
+        const res = OrderCouponMachine.dispatch(appState, action);
+        appState = res.nextState;
+        lastOutcome = res.outcome;
+        renderState();
+      }
+
+      function selectTab(targetTab, focusTab) {
+        const key = targetTab.getAttribute('data-scenario');
+        activeScenarioKey = key;
+        scenarioStepIndex = 0;
+
+        for (const t of tabs) {
+          const selected = t === targetTab;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+        }
+        for (const p of panels) {
+          const match = p.getAttribute('data-panel') === key;
+          p.hidden = !match;
+        }
+        if (focusTab) targetTab.focus();
+        runAction({ type: 'RESET' });
+        renderScenarios();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const type = btn.getAttribute('data-action');
+          if (type === 'CREATE_ORDER') {
+            runAction({ type, originalCents: Number(btn.getAttribute('data-cents')) });
+          } else if (type === 'APPLY_COUPON') {
+            runAction({ type, couponId: btn.getAttribute('data-coupon') });
+          } else {
+            runAction({ type });
+          }
+        });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        scenarioStepIndex = 0;
+        runAction({ type: 'RESET' });
+        renderScenarios();
+      });
+
+      // Light / Dark Theme Toggle (Modern Web Guidance)
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      function effectiveTheme() {
+        const manual = root.getAttribute('data-theme');
+        if (manual === 'dark' || manual === 'light') return manual;
+        return media.matches ? 'dark' : 'light';
+      }
+      function syncThemeBtn() {
+        const isDark = effectiveTheme() === 'dark';
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtn.textContent = isDark ? '切换浅色模式' : '切换深色模式';
+      }
+      themeBtn.addEventListener('click', function () {
+        root.setAttribute('data-theme', effectiveTheme() === 'dark' ? 'light' : 'dark');
+        syncThemeBtn();
+      });
+      media.addEventListener('change', syncThemeBtn);
+      syncThemeBtn();
+
+      renderScenarios();
+      renderState();
+    })();
+  </script>
+</body>
+</html>

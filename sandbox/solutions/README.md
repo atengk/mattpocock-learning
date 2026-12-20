@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | `coupon` | `solutions/coupon/DefaultCouponPricingSeam.java` | `mvn test -Plab-tdd` | 替换前 4 个垂直切片全部变红；替换后 4/4 转绿 |
 | `buggy` | `solutions/buggy/CouponRedemptionService.java` | `mvn test -Plab-bug` | 替换前 16 线程并发超核销稳定变红；替换后 2/2 转绿 |
+| `legacy` | `solutions/legacy/LegacyCheckoutFacade.java` | `mvn test`（默认全绿） | 替换并删除 4 层浅包装类后，`LegacyCheckoutFacadeTest` 行为锁定测试仍 100% 全绿 |
 
 ## 本地快速对照验证命令（在 `sandbox/` 目录执行）
 
@@ -23,4 +24,13 @@ mvn clean test -Plab-tdd
 cp solutions/buggy/CouponRedemptionService.java \
    src/main/java/io/github/atengk/mattpocock/sandbox/buggy/CouponRedemptionService.java
 mvn clean test -Plab-bug
+
+# 3. 验证 legacy 深模块重构并通过删除测试（可同时删掉 4 个浅包装类）
+cp solutions/legacy/LegacyCheckoutFacade.java \
+   src/main/java/io/github/atengk/mattpocock/sandbox/legacy/LegacyCheckoutFacade.java
+rm src/main/java/io/github/atengk/mattpocock/sandbox/legacy/LegacyCheckoutManager.java \
+   src/main/java/io/github/atengk/mattpocock/sandbox/legacy/LegacyDiscountHelper.java \
+   src/main/java/io/github/atengk/mattpocock/sandbox/legacy/LegacyOrderValidator.java \
+   src/main/java/io/github/atengk/mattpocock/sandbox/legacy/LegacyCheckoutRepository.java
+mvn clean test
 ```
