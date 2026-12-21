@@ -10,6 +10,7 @@ import { withPwa } from '@vite-pwa/vitepress'
 import UnoCSS from 'unocss/vite'
 import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
 import { scanDirectory } from './utils/sidebar'
+import { enhanceMarkdownTables } from './utils/markdown-tables'
 
 /**
  * 统一解析站点基础路径（兼容 BASE_PATH 环境变量、CLI --base 参数与 GitHub Actions CI）
@@ -215,6 +216,7 @@ export default withPwa(defineConfig({
       transformerTwoslash(),
     ],
     config(md) {
+      enhanceMarkdownTables(md)
       const defaultFence = md.renderer.rules.fence!
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
