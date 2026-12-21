@@ -20,18 +20,18 @@ description: 严格对齐上游 mattpocock/skills v1.3.2 的主流 Agent/CLI 安
 
 ::: code-group
 
-```bash [Claude Code（推荐 · 自动更新）]
+```bash [Claude Code（推荐）]
 claude plugin install mattpocock-skills@claude-plugins-official
 # 从官方插件市场安装，后续随版本发布自动更新
 ```
 
-```bash [Codex（自动更新）]
+```bash [Codex]
 codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 # 每次启动 Codex 时自动检查并更新插件版本
 ```
 
-```bash [GitHub Copilot CLI / VS Code]
+```bash [GitHub Copilot]
 # 1. CLI 通过 marketplace 安装（勿用已弃用的直连仓库安装）
 copilot plugin marketplace add mattpocock/skills
 copilot plugin install mattpocock-skills@mattpocock
@@ -46,7 +46,7 @@ copilot plugin install mattpocock-skills@mattpocock
 # 输入 https://github.com/mattpocock/skills（每日自动更新）
 ```
 
-```bash [Gemini CLI（手动更新）]
+```bash [Gemini CLI]
 # Gemini CLI 不解析 .claude-plugin 清单，需按两个正式桶分别安装，精确拿到 27 个正式技能
 gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
 gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
@@ -54,7 +54,7 @@ gemini skills install https://github.com/mattpocock/skills.git --path skills/pro
 # 更新时重新执行以上两条命令即可
 ```
 
-```bash [Antigravity / Cursor / Windsurf / 其他 Agent（skills.sh）]
+```bash [其他 Agent / skills.sh]
 # 通过 -a 预选目标工具（cursor, opencode, devin, windsurf, amp, pi；省略 -a 交互选择）
 npx skills@latest add mattpocock/skills -a cursor
 

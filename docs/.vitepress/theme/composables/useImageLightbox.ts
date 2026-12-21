@@ -51,7 +51,7 @@ let isGlobalBound = false
 let activeEnabledRef: Ref<boolean> | null = null
 let rafId: number | null = null
 
-const EXCLUDED_ANCESTORS = '.mermaid-wrapper, .markmap-wrapper, .vp-lightbox-overlay'
+const EXCLUDED_ANCESTORS = '.mermaid-card, .mermaid-wrapper, .markmap-wrapper, .vp-lightbox-overlay'
 
 /**
  * 判断图片元素是否符合进入高清灯箱的资格
@@ -160,6 +160,10 @@ function updateHoveredRect() {
     return
   }
   const rect = current.element.getBoundingClientRect()
+  const src = current.element.currentSrc || current.element.src
+  const isDiagram =
+    current.element.classList.contains('vp-diagram-surface') ||
+    (/(?:^|\/)diagrams\//.test(src) && current.element.getAttribute('data-diagram') !== 'false')
   hoveredTarget.value = {
     element: current.element,
     rect: {
@@ -170,6 +174,7 @@ function updateHoveredRect() {
     },
     naturalWidth: current.element.naturalWidth || Math.round(rect.width),
     naturalHeight: current.element.naturalHeight || Math.round(rect.height),
+    isDiagram,
   }
 }
 
@@ -231,6 +236,10 @@ function handleDocumentPointerOver(event: PointerEvent) {
   }
 
   const rect = img.getBoundingClientRect()
+  const src = img.currentSrc || img.src
+  const isDiagram =
+    img.classList.contains('vp-diagram-surface') ||
+    (/(?:^|\/)diagrams\//.test(src) && img.getAttribute('data-diagram') !== 'false')
   hoveredTarget.value = {
     element: img,
     rect: {
@@ -241,6 +250,7 @@ function handleDocumentPointerOver(event: PointerEvent) {
     },
     naturalWidth: img.naturalWidth || Math.round(rect.width),
     naturalHeight: img.naturalHeight || Math.round(rect.height),
+    isDiagram,
   }
 }
 
