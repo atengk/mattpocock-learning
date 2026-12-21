@@ -5,20 +5,20 @@ titleTemplate: Matt Pocock Skills 实战手册
 
 hero:
   name: "Matt Pocock Skills"
-  text: "真实工程 AI 编程实战手册"
-  tagline: "锚定 mattpocock/skills v1.3.2 · 27 个正式技能全覆盖 · 1 主干 + 3 匝道双轴心智 · 配套零依赖 Java 21 + Spring Boot 3 靶场"
+  text: "27 技能工程化实战"
+  tagline: "从需求追问、任务拆解到 TDD 实施与架构重构，全面覆盖 mattpocock/skills v1.3.2，配套零依赖 Java 21 演练靶场。"
   image:
     src: /logo.svg
     alt: Matt Pocock Skills 实战手册
   actions:
     - theme: brand
-      text: 5 分钟开箱与全局心智 →
+      text: 快速上手 →
       link: /00-quickstart/
     - theme: alt
-      text: 27 技能全景导图
+      text: 27 技能导图
       link: /00-quickstart/skills-map-and-glossary
     - theme: alt
-      text: 组合剧本与靶场演练
+      text: 6 套实战剧本
       link: /06-capstone-lab/
 
 features:
@@ -109,7 +109,7 @@ features:
 <VpCardGrid cols="2">
   <VpCard
     title="轴一 · 5 分钟开箱与全局心智（00 阶段）"
-    desc="装好插件、避开全局/项目级技能冲突、运行一次 /setup-matt-pocock-skills，并用 /ask-matt 与 27 技能导图建立不走弯路的路由直觉。"
+    desc="装好插件、运行一次 /setup-matt-pocock-skills 完成仓库初始化，并用 /ask-matt 与 27 技能导图建立不走弯路的路由直觉。"
     icon="i-lucide-rocket"
     badge="新手必读"
     badge-type="tip"

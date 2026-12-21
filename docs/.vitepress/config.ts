@@ -109,14 +109,14 @@ export default withPwa(defineConfig({
   pwa: {
     outDir: '.vitepress/dist',
     registerType: 'autoUpdate',
-    includeAssets: ['logo.svg'],
+    includeAssets: ['logo.svg', 'favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
     manifest: {
       id: base,
       name: 'Matt Pocock Skills 实战手册',
       short_name: 'mattpocock-learning',
       description: '基于 mattpocock/skills v1.3.2 的图文并茂、多实践少理论中文实战指南与 Java Spring Boot 演练靶场',
-      theme_color: '#6366f1',
-      background_color: '#0f172a',
+      theme_color: '#1e1b4b',
+      background_color: '#090d1a',
       display: 'standalone',
       orientation: 'portrait',
       start_url: base,
@@ -125,15 +125,27 @@ export default withPwa(defineConfig({
       categories: ['documentation', 'productivity', 'education'],
       icons: [
         {
-          src: `${base}logo.svg`,
+          src: `${base}favicon.svg`,
           sizes: 'any',
           type: 'image/svg+xml',
           purpose: 'any',
         },
         {
-          src: `${base}logo.svg`,
-          sizes: 'any',
-          type: 'image/svg+xml',
+          src: `${base}pwa-192x192.png`,
+          sizes: '192x192',
+          type: 'image/png',
+          purpose: 'any',
+        },
+        {
+          src: `${base}pwa-512x512.png`,
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any',
+        },
+        {
+          src: `${base}pwa-512x512.png`,
+          sizes: '512x512',
+          type: 'image/png',
           purpose: 'maskable',
         },
       ],
@@ -268,9 +280,9 @@ export default withPwa(defineConfig({
   },
 
   head: [
-    ['meta', { name: 'theme-color', content: '#6366f1' }],
-    ['link', { rel: 'icon', href: `${base}logo.svg` }],
-    ['link', { rel: 'apple-touch-icon', href: `${base}logo.svg` }],
+    ['meta', { name: 'theme-color', content: '#1e1b4b' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png` }],
     ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
@@ -287,6 +299,7 @@ export default withPwa(defineConfig({
 
   themeConfig: {
     siteTitle: 'Matt Pocock Skills 实战',
+    logo: '/favicon.svg',
 
     zenith: zenithConfig,
 
@@ -390,7 +403,7 @@ export default withPwa(defineConfig({
             ],
           },
           { text: '组合剧本与演练', link: '/06-capstone-lab/', activeMatch: '^/06-capstone-lab/' },
-          { text: '原版仓库 ↗', link: 'https://github.com/mattpocock/skills' },
+          { text: '原版仓库', link: 'https://github.com/mattpocock/skills' },
         ],
         sidebar: buildMultiSidebar(),
         editLink: {

@@ -71,6 +71,8 @@ body, h1, h2, h3, h4, h5, h6, p, li {
   }
 
   .VPHero .image-src {
+    width: 264px;
+    height: 264px;
     max-width: 320px !important;
     max-height: 320px !important;
   }

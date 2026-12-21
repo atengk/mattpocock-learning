@@ -237,6 +237,6 @@ ls sandbox/.scratch/cross-border-fulfillment/
 
 ### 上下游联动
 
-- **上游前置**：[多 AI 工具安装与冲突避坑](/00-quickstart/install-and-conflicts)
+- **上游前置**：[多 AI 工具安装与验证](/00-quickstart/install)
 - **下一步必读**：[/ask-matt · 全局路由与阶段边界心智](/00-quickstart/ask-matt)
 - **后续流向**：初始化完成并 `/clear` 后，日常新需求直接进入 [01 · 需求对齐与领域建模](/01-align-and-model/)（`/grill-with-docs`）

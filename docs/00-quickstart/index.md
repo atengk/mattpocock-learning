@@ -8,7 +8,7 @@ description: 5 分钟装好 mattpocock/skills v1.3.2，完成仓库初始化，�
 
 在动手逐个学习 27 个技能之前，本阶段只帮你完成三件最关键的“防走偏”动作：
 
-1. **装对不装重**：按你常用的 AI 编程工具选对唯一安装通道，彻底避开“托管插件 + 散装技能文件”共存导致的同名覆盖与重复加载。
+1. **按工具选对渠道**：按你常用的 AI 编程工具选用官方推荐安装通道，精确拉取 27 个正式版技能。
 2. **一次配通仓库**：运行一次 `/setup-matt-pocock-skills`，为仓库写好追踪器、分流标签与领域文档布局指针（并在存在旧版 `CONTEXT.md` 时完成平滑迁移）。
 3. **先建拓扑再背命令**：用 `/ask-matt`、聪明区（Smart Zone）与 5 选 1 阶段边界守则建立官方 `v1.3.2` 真实心智，打破“把 27 个技能从头跑到尾”的瀑布误区。
 
@@ -22,12 +22,12 @@ description: 5 分钟装好 mattpocock/skills v1.3.2，完成仓库初始化，�
 
 <VpCardGrid cols="2">
   <VpCard
-    title="1. 多 AI 工具安装与冲突避坑"
-    desc="覆盖 Claude Code、Codex、GitHub Copilot、Gemini CLI 及 skills.sh 通用安装，拆解全局/项目级覆盖链与 .scratch/.gitignore 协同坑。"
+    title="1. 多 AI 工具安装与验证"
+    desc="覆盖 Claude Code、Codex、GitHub Copilot、Gemini CLI 及 skills.sh 通用安装，说明正式发布桶范围与 .scratch/.gitignore 协作约定。"
     icon="i-lucide-download"
     badge="3 分钟搞定"
     badge-type="tip"
-    link="/00-quickstart/install-and-conflicts"
+    link="/00-quickstart/install"
   />
 
   <VpCard
@@ -68,4 +68,4 @@ mvn -version    # 需 Maven 3.9+
 cd sandbox && mvn test
 ```
 
-看到 `Tests run: 26, Failures: 0, Errors: 0` 与 `BUILD SUCCESS` 即表示靶场底座就绪，可直接进入 [多 AI 工具安装与冲突避坑](/00-quickstart/install-and-conflicts)。
+看到 `Tests run: 26, Failures: 0, Errors: 0` 与 `BUILD SUCCESS` 即表示靶场底座就绪，可直接进入 [多 AI 工具安装与验证](/00-quickstart/install)。
