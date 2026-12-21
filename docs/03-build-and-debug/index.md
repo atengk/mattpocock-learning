@@ -21,6 +21,8 @@ description: 覆盖 /implement、/implement-spec、tdd、diagnosing-bugs 四个�
 
 ## 一眼选对：4 个技能的官方定位与选型分水岭
 
+> **命名图例**：带 `/`（如 `/implement`）表示 **User-invoked**（仅由人手动输入斜杠命令触发）；不带 `/`（如 `tdd`、`diagnosing-bugs`）表示 **Model-invoked**（AI 可按上下文自动加载或被上层技能显式调用）。
+
 | 技能 | 触发轴 | 官方角色 | 显式调用下级技能 | 适用场景与关键护栏 |
 | :--- | :---: | :--- | :--- | :--- |
 | [`/implement`](/03-build-and-debug/implement) | User-invoked | **主干流 · 单票受控执行器** | `tdd`、`code-review` | 小需求同窗直通，或跨会话逐票 `/clear` 执行；**仅提交当前分支不自动关票，严禁同目录并发** |

@@ -21,6 +21,8 @@ AI 让代码生成速度提升了十倍，但也让**浅模块堆叠、无意义
 
 ## 一眼分清：5 个技能的官方定位与调用关系
 
+> **命名图例**：带 `/`（如 `/improve-codebase-architecture`、`/retro`）表示 **User-invoked**（仅由人手动输入斜杠命令触发）；不带 `/`（如 `code-review`、`pr`）表示 **Model-invoked**（AI 可按上下文自动加载或被上层技能显式调用）。
+
 | 技能 | 触发轴 | 官方拓扑角色 | 显式调用 / 被谁调用 | 一句话精准用法 |
 | :--- | :---: | :--- | :--- | :--- |
 | [`code-review`](/04-review-and-evolve/code-review) | Model-invoked | **双轴并行评审器** | 派生双独立子代理；被 `/implement`、`/implement-spec` 调用 | 相对固定提交点并行核查 **Standards（含 Fowler 12 坏味道）** 与 **Spec**，独立报告不合并重排 |

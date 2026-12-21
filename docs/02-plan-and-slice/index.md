@@ -21,6 +21,8 @@ description: 覆盖 /to-spec、/to-tickets、/wayfinder、/triage 四个 User-in
 
 ## 一眼分清：主干规划 vs 两条汇入匝道
 
+> **命名图例**：带 `/` 表示 **User-invoked**（仅由人手动输入斜杠命令触发）；不带 `/` 表示 **Model-invoked**（AI 可自动加载或被编排技能调用）。
+
 本章全部 4 个技能均属于 **User-invoked**（`disable-model-invocation: true`，零常驻上下文成本，仅由人类显式触发）且全部**硬依赖 [`/setup-matt-pocock-skills`](/00-quickstart/setup-matt-pocock-skills)** 提供的追踪器配置（其中 `/wayfinder` 无配置时自动降级到本地 `.scratch/`）：
 
 | 技能 | 官方拓扑角色 | 什么时候进入 | 结束后汇往哪里 |

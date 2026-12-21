@@ -71,30 +71,33 @@ const learningStages: Array<{ dir: string; title: string; collapsed?: boolean }>
 ]
 
 /**
- * 基于物理目录与 Frontmatter order 字段自动构建统一 7 阶段侧边栏
- * 保证读者在任意技能页都能随时直达其他阶段的上下游技能
+ * 基于物理目录与 Frontmatter order 字段按顶栏模块拆分构建独立侧边栏 (SidebarMulti)
+ * 访问哪个阶段仅展示该阶段自身目录，保持左侧一屏清爽、避免全站 49 页堆成一堵墙
  */
-function buildUnifiedSidebar(): DefaultTheme.SidebarItem[] {
+function buildMultiSidebar(): DefaultTheme.SidebarMulti {
   const docsRoot = path.resolve(process.cwd(), 'docs')
-  const groups: DefaultTheme.SidebarItem[] = []
+  const sidebar: DefaultTheme.SidebarMulti = {}
 
   for (const stage of learningStages) {
     const stageDir = path.join(docsRoot, stage.dir)
-    const items = scanDirectory(stageDir, `/${stage.dir}/`, {
+    const routePrefix = `/${stage.dir}/`
+    const items = scanDirectory(stageDir, routePrefix, {
       locale: 'root',
       defaultCollapsed: false,
-    })
+    }).map((item) => (item.link === routePrefix && item.text === stage.title ? { ...item, text: '本章导览' } : item))
 
     if (items.length > 0) {
-      groups.push({
-        text: stage.title,
-        collapsed: stage.collapsed ?? false,
-        items,
-      })
+      sidebar[routePrefix] = [
+        {
+          text: stage.title,
+          collapsed: stage.collapsed ?? false,
+          items,
+        },
+      ]
     }
   }
 
-  return groups
+  return sidebar
 }
 
 export default withPwa(defineConfig({
@@ -374,21 +377,22 @@ export default withPwa(defineConfig({
       themeConfig: {
         nav: [
           { text: '首页', link: '/' },
-          { text: '开箱上手', link: '/00-quickstart/' },
+          { text: '开箱上手', link: '/00-quickstart/', activeMatch: '^/00-quickstart/' },
           {
             text: '实战主线 (27 技能)',
+            activeMatch: '^/0[1-5]-',
             items: [
-              { text: '01 · 需求对齐与领域建模', link: '/01-align-and-model/' },
-              { text: '02 · 规格拆解与任务规划', link: '/02-plan-and-slice/' },
-              { text: '03 · 编码实现与闭环排障', link: '/03-build-and-debug/' },
-              { text: '04 · 评审重构与架构演进', link: '/04-review-and-evolve/' },
-              { text: '05 · 跨会话协作与元技能', link: '/05-collab-and-meta/' },
+              { text: '01 · 需求对齐与领域建模', link: '/01-align-and-model/', activeMatch: '^/01-align-and-model/' },
+              { text: '02 · 规格拆解与任务规划', link: '/02-plan-and-slice/', activeMatch: '^/02-plan-and-slice/' },
+              { text: '03 · 编码实现与闭环排障', link: '/03-build-and-debug/', activeMatch: '^/03-build-and-debug/' },
+              { text: '04 · 评审重构与架构演进', link: '/04-review-and-evolve/', activeMatch: '^/04-review-and-evolve/' },
+              { text: '05 · 跨会话协作与元技能', link: '/05-collab-and-meta/', activeMatch: '^/05-collab-and-meta/' },
             ],
           },
-          { text: '组合剧本与演练', link: '/06-capstone-lab/' },
+          { text: '组合剧本与演练', link: '/06-capstone-lab/', activeMatch: '^/06-capstone-lab/' },
           { text: '原版仓库 ↗', link: 'https://github.com/mattpocock/skills' },
         ],
-        sidebar: buildUnifiedSidebar(),
+        sidebar: buildMultiSidebar(),
         editLink: {
           pattern: `${repoUrl}/edit/main/docs/:path`,
           text: '在 GitHub 上编辑此页',

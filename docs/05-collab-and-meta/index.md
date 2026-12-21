@@ -18,6 +18,8 @@ description: 覆盖 /handoff、/teach、writing-for-agents、wizard 四个跨界
 
 ## 一眼分清：4 个技能的极窄触发条件与经典误区
 
+> **命名图例**：带 `/`（如 `/handoff`、`/teach`）表示 **User-invoked**（仅由人手动输入斜杠命令触发）；不带 `/`（如 `writing-for-agents`、`wizard`）表示 **Model-invoked**（AI 可按上下文自动加载或被上层技能显式调用）。
+
 | 技能 | 触发轴 | 官方定位 | 真正该用它的时刻 | 必须避开的经典误用 |
 | :--- | :---: | :--- | :--- | :--- |
 | [`/handoff`](/05-collab-and-meta/handoff) | User-invoked | **阶段边界跨界工具** | 仅限 4 类跨界：换 Harness、换目录（如 `prototype` / `/teach`）、转同事、中途分叉支线 | 同工具同目录拿它替代 `Continue`、`/clear` 或当成“高级 `/compact`” |

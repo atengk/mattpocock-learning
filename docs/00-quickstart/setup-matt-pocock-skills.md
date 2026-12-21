@@ -15,7 +15,7 @@ description: 每个代码仓库运行一次的初始化编排技能：只读探�
 | **官方角色** | 前置初始化编排者（Precondition）· **User-invoked**（`disable-model-invocation: true`，模型永不私自运行） |
 | **源码调用关系** | **显式调用谁**：无<br>**被谁引用**：6 个硬依赖追踪器的工程技能（`/to-spec`、`/to-tickets`、`/triage`、`/wayfinder`、`/implement-spec`、`code-review`）在读不到配置时，会暂停并指引人类手动运行本技能 |
 | **阶段边界守则** | 属于独立的一次性配置阶段；确认落盘完成后**直接 `/clear`** 开新窗口进入首个需求开发，避免初始化探测噪音污染后续业务会话 |
-| **触发指令** | `/setup-matt-pocock-skills`（可附加语言要求，如 `/setup-matt-pocock-skills 使用中文`） |
+| **触发指令** | `/setup-matt-pocock-skills`（无需强制参数；可按需补充仓库背景、目标追踪器或输出语言约定） |
 | **核心持久产物** | `docs/agents/issue-tracker.md`、`docs/agents/domain.md`、可选 `docs/agents/triage-labels.md`（仅安装 `triage` 时生成），以及唯一根指引文件（`CLAUDE.md` 或 `AGENTS.md`）中的 `## Agent skills` 导航指针块 |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/setup-matt-pocock-skills/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/setup-matt-pocock-skills/SKILL.md) |
 | **所属组合剧本** | [06 · 真实项目多技能实战剧本（所有工程剧本前置步骤）](/06-capstone-lab/) |
@@ -76,7 +76,7 @@ flowchart TB
 
 <ReplayTurn role="user" meta="Round 1">
 
-/setup-matt-pocock-skills 使用中文
+/setup-matt-pocock-skills 为当前 `sandbox/`（`commerce-sandbox`）完成工程技能初始化。这是一个面向零外部账号、开箱离线演练的单模块 Java 21 + Spring Boot 3 靶场；请先只读探测仓库现状，再按顺序和我确认任务追踪器、分流标签与领域文档布局，并先展示草稿供我审阅后再落盘。配置文档与说明请使用中文，技术标识与标签名保留英文。
 
 </ReplayTurn>
 
@@ -199,10 +199,16 @@ ls sandbox/.scratch/cross-border-fulfillment/
 
 ### 任务 B：在你自己的业务仓库中实跑一次初始化
 
-切换到你日常维护的一个代码仓库（或新建一个临时 Git 仓库），打开 AI Agent 运行：
+切换到你日常维护的一个代码仓库（或新建一个临时 Git 仓库），打开 AI Agent 直接运行：
 
 ```text
-/setup-matt-pocock-skills 使用中文
+/setup-matt-pocock-skills
+```
+
+如果仓库已有明确约束（例如无远端、使用 Jira / 飞书项目等自定义追踪器，或希望配置说明统一为中文），也可以在命令后用自然语言一并说明：
+
+```text
+/setup-matt-pocock-skills 请先只读探测当前仓库现状，再按顺序与我确认任务追踪器、分流标签与领域文档布局；生成的配置文档使用中文，标准标签与命令保留英文。
 ```
 
 **自检验收清单**：

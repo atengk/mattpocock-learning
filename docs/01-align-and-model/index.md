@@ -18,6 +18,8 @@ description: 覆盖 grill-me、grilling、grill-with-docs、domain-modeling、wa
 
 ## 一眼分清：8 个技能在官方拓扑中的真实定位
 
+> **命名图例**：带 `/`（如 `/grill-with-docs`）表示 **User-invoked**（仅由人手动输入斜杠命令触发）；不带 `/`（如 `grilling`）表示 **Model-invoked**（AI 可按上下文自动加载或被上层技能显式调用）。
+
 | 官方定位层级 | 包含技能（共 8 个） | 触发轴 | 什么时候用它（何时不该用） |
 | :--- | :--- | :---: | :--- |
 | **主干流起点（Main Flow）** | [`/grill-with-docs`](/01-align-and-model/grill-with-docs) | User-invoked | **有代码仓库时的默认唯一拷打入口**：同时拉起 `grilling` + `domain-modeling`，边聊边更新 `GLOSSARY.md` 与极少量 ADR |
