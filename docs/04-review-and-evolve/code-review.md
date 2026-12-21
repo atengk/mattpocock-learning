@@ -18,7 +18,7 @@ description: 相对固定提交点并行派发 Standards（仓库标准 + Fowler
 | **触发指令** | `用 code-review 评审自 main 以来的改动` · `review since 6e91698`（必须能钉死一个已提交的固定点） |
 | **核心产物** | 严格分列于 `## Standards` 与 `## Spec` 两个独立标题下的并行审查报告 + 每轴各 1 行的发现数与最严重项总结（**绝不跨轴合并重排**） |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/code-review/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/code-review/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1、剧本 2、剧本 4 交付前必经质量阀）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 · 跨会话主干](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 架构重构](/06-capstone-lab/playbook-04-legacy-architecture-evolution) |
 
 ---
 

@@ -18,7 +18,7 @@ description: 在清窗前对有波折的编码或排障会话进行复盘，显�
 | **触发指令** | `/retro`（默认复盘当前会话）或指定历史会话：`/retro 复盘昨天排查并发超核销的会话日志 <path>` |
 | **核心产物** | 按严重度排序的 7 类环境改进提案清单（经你逐条审批后，再将采纳项落盘到 CI/Linter、`CODING_STANDARDS.md` 或瘦身后的 `AGENTS.md`） |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/retro/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/retro/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 多会话流收尾 / 剧本 3 并发排障后同窗防线沉淀）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 主干跨会话流收尾](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 3 · 并发排障同窗复盘](/06-capstone-lab/playbook-03-hard-bug-closed-loop) |
 
 ---
 

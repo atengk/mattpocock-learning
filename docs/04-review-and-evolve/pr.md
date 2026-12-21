@@ -18,7 +18,7 @@ description: Model-invoked PR 正文高信噪比格式规范：零客套最小�
 | **触发指令** | 无需刻意记斜杠，直接说“帮我按 `pr` 规范生成这份分支的 PR 正文” |
 | **核心产物** | 严格遵循 `## Summary` / `## Evidence` / `## Merge Danger` 三段结构的高信噪比 Markdown PR 正文 |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/pr/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/pr/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1、剧本 2、剧本 4 交付收尾规范）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 · 跨会话主干](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 架构重构](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 6 · 外来分流](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

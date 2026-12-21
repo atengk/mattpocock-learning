@@ -18,7 +18,7 @@ description: 疑难 Bug、偶发并发缺陷与性能退化的 6 阶段强门禁
 | **触发指令** | 直接描述故障现象并点名调试（如“请用 `diagnosing-bugs` 排查 `sandbox/buggy` 并发核销同一张券偶尔产生多条记录的问题”） |
 | **核心产物** | 秒级必红复现闭环 → 正确接缝上的永久回归测试 → 精准修复与清理干净 `[DEBUG-xxxx]` 探针的提交（Commit 正文须写明命中的真实假设） |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/diagnosing-bugs/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/diagnosing-bugs/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 3 `sandbox/buggy` 并发排障 → 同窗 `/retro` 完整闭环）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 3 · 疑难 Bug 闭环排障匝道（`sandbox/buggy`）](/06-capstone-lab/playbook-03-hard-bug-closed-loop) |
 
 ---
 

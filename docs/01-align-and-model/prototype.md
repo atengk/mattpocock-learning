@@ -18,7 +18,7 @@ description: 遇到靠聊天拍不了板（Ungrillable）的状态机或界面�
 | **触发指令** | 明确说明要验证的问题类型（如“帮我用 `prototype` 做一个单文件 HTML 逻辑原型，验证订单状态机与优惠券叠加边界”或“用 `prototype` 为当前页面生成 3 套结构迥异的 UI 变体”） |
 | **核心产物** | **逻辑分支**：零依赖双击即开的纯单文件 HTML（内含可移植纯逻辑模块 + 引导场景 + 自由操作）；<br>**UI 分支**：同路由 `?variant=A/B/C` 切换的 3 套结构迥异变体 + 底部悬浮切换条；<br>最终均归档于 `prototype/<name>` 分支 |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/prototype/SKILL.md) · [`LOGIC.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/prototype/LOGIC.md) · [`UI.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/prototype/UI.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 多会话流绕道原型验证 / 剧本 5 `/wayfinder` 证伪假设）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 跨会话主干流（绕道逻辑原型）](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 5 · 迷雾探路（原型票证伪假设）](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 
@@ -47,7 +47,7 @@ flowchart TB
 3. **默认纯内存无持久化**：除非验证目标本身就是数据库行为，否则严禁连接真实库；
 4. **跳过打磨与测试**：**不写单测、不做过度抽象**——需要写测试的原型已经不再是原型；
 5. **每次动作暴露完整状态**：每点一次按钮或切一个变体，把完整状态清晰打印/渲染在眼前，绝不藏在控制台里；
-6. **验完归档不扔垃圾桶，但绝不污染 `main`**：完整原型提交到 `prototype/<name>` 分支充当**一手源（Primary Source）**并在 Spec/Issue 留下分支指针，而 `main` 分支只吸收验证后的业务决策或纯逻辑模块。
+6. **验完归档不扔垃圾桶，但绝不污染 `main`**：完整原型提交到 `prototype/<name>` 分支充当**一手源**（Primary Source）并在 Spec/Issue 留下分支指针，而 `main` 分支只吸收验证后的业务决策或纯逻辑模块。
 
 ---
 
@@ -90,7 +90,7 @@ flowchart TB
 
 <ReplayTurn role="agent" meta="Round 1 · 判定 LOGIC.md 分支并声明设计方案">
 
-已识别你的验证问题是**“状态机跃迁与优惠叠加边界是否符合业务直觉”**，严格命中 **`LOGIC.md` 逻辑原型分支**（不选 `UI.md`）。
+已识别你的验证问题是“**状态机跃迁与优惠叠加边界是否符合业务直觉**”，严格命中 **`LOGIC.md` 逻辑原型分支**（不选 `UI.md`）。
 
 按规范我将交付单个零依赖离线 HTML 文件，包含 4 个核心层次：
 1. **顶部明确验证问题**（非开发者也能一眼看懂要验证什么）；

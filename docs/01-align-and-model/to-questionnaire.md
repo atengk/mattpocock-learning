@@ -18,7 +18,7 @@ description: /grill-me 的镜像反转工具：当需求卡在 PM、运营、财
 | **触发指令** | `/to-questionnaire <卡壳的决策议题或需要找外部同事确认的事项>` |
 | **核心产物** | 当前目录下生成的 Markdown 问卷文件：`to-questionnaire-<slug>.md` |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/to-questionnaire/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/to-questionnaire/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 多会话研发中的异步问业务方插曲）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 主干跨会话流（异步问业务方插曲）](/06-capstone-lab/playbook-02-multi-session-and-concurrency) |
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TB
     Stuck["拷打中途卡壳：<br/>关键规则在 PM / 运营 / 客户脑子里"] --> Run["同窗输入 /to-questionnaire"]
     Run --> Step1["第 1 轮（仅问你能答的）：发给谁?<br/>收件人角色、专业背景、与你的关系<br/>→ 决定问卷语气与背景铺垫厚度"]
     Step1 --> Step2["第 2 轮（仅问你能答的）：要带回什么?<br/>列清你离开后必须能拍板的具体决策/事实清单"]
-    Step2 --> Draft["按固定结构写出 to-questionnaire-{slug}.md：<br/>• Purpose / From & To / 一段话 Context<br/>• How to answer（鼓励填“我不知道”）<br/>• 按主题分组、最重要问题置顶<br/>• 一题一事 + 必要时附 Why this matters + > 答复槽<br/>• Anything else? 兜底栏"]
+    Step2 --> Draft["按固定结构写出 to-questionnaire-{slug}.md：<br/>• Purpose / From & To / 一段话 Context<br/>• How to answer（鼓励填“我不知道”）<br/>• 按主题分组、最重要问题置顶<br/>• 一题一事 + 必要时附 Why this matters + 引用块答复槽<br/>• Anything else? 兜底栏"]
     Draft --> Send["发给对方异步填写（或开短会照单过完）"]
     Send --> Return["拿回真实答复，喂回 /grill-with-docs 或 /to-spec 闭环"]
 ```

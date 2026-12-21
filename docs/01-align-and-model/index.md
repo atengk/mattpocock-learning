@@ -27,7 +27,7 @@ description: 覆盖 grill-me、grilling、grill-with-docs、domain-modeling、wa
 | **独立情境工具 · 对话急救** | [`/wait-what`](/01-align-and-model/wait-what) | User-invoked | 任何会话中途 AI 飙黑话、越讲越绕时当场打断，强制用简明短句 + `GLOSSARY.md` 重述 |
 | **独立情境工具 · 问外部人** | [`/to-questionnaire`](/01-align-and-model/to-questionnaire) | User-invoked | 拷打到一半发现**答案卡在 PM / 运营 / 客户脑子里**时，同窗生成异步发现问卷 |
 | **独立情境工具 · 后台调研** | [`research`](/01-align-and-model/research) | Model-invoked | 需要核验官方文档、协议规格或一手源码时，派发后台独立子代理查证并落盘 Markdown |
-| **独立验证插曲 · 抛弃式原型** | [`prototype`](/01-align-and-model/prototype) | Model-invoked | 状态机或界面布局**靠聊天拍不了板（Ungrillable）**时，经 `/handoff` 绕道做出单文件逻辑原型或多变体 UI 原型 |
+| **独立验证插曲 · 抛弃式原型** | [`prototype`](/01-align-and-model/prototype) | Model-invoked | 状态机或界面布局**靠聊天拍不了板**（Ungrillable）时，经 `/handoff` 绕道做出单文件逻辑原型或多变体 UI 原型 |
 
 ---
 

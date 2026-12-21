@@ -18,7 +18,7 @@ description: 面向深度掌握新技能的多会话有状态学习编排器：�
 | **触发指令** | 在专属学习目录输入：`/teach <你想系统学习的主题或目标>`（后续新会话直接输入 `/teach` 即可自动续学下一节） |
 | **核心产物** | 7 类有状态学习空间文件：`MISSION.md`、`RESOURCES.md`、`./lessons/0001-*.html`、`./reference/*.html`、`./learning-records/0001-*.md`、`./assets/*`、`NOTES.md` |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/teach/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/teach/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 6 独立工具锦囊：`/handoff` + `/teach` 跨仓补课联动）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 6 · 独立工具锦囊（`/handoff` + `/teach` 跨仓补课）](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

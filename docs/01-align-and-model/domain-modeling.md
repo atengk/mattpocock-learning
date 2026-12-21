@@ -18,7 +18,7 @@ description: 掌握 mattpocock/skills 底层双词汇层之一：区分被动消
 | **触发指令** | 通常由 `/grill-with-docs` 自动激活；当你感觉“这几个业务词快混掉了，帮我统一一下词表 / 评估要不要记 ADR”时也可直接唤起 |
 | **核心产物** | 单上下文 `GLOSSARY.md`（或多上下文 `GLOSSARY-MAP.md` + 子域 `GLOSSARY.md`）与惰性生成的极简 `docs/adr/NNNN-*.md` |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/domain-modeling/SKILL.md) · [`GLOSSARY-FORMAT.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md) · [`ADR-FORMAT.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/domain-modeling/ADR-FORMAT.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（所有涉及领域术语与架构决策的剧本底层护栏）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 4 · 老库冷启动](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 5 · 迷雾探路](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) · [剧本 6 · 外来分流](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

@@ -18,7 +18,7 @@ description: 掌握 mattpocock/skills v1.3.2 的测试驱动开发核心纪律�
 | **触发指令** | 通常由 `/implement` 或 `/implement-spec` 自动拉起；单独练手时直接说“请按 `tdd` 纪律在 `CouponPricingSeam` 上逐片实现切片 01–04” |
 | **核心产物** | 抗重构、只观测公共行为的垂直切片规格测试与最小达标实现（重构清理统一交由后续 `code-review` 执行） |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/tdd/SKILL.md) · [`tests.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/tdd/tests.md) · [`mocking.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/tdd/mocking.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1 主干直通 / 剧本 2 `sandbox/coupon` 4 切片全流程）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通（`sandbox/order`）](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 · 跨会话 4 切片（`sandbox/coupon`）](/06-capstone-lab/playbook-02-multi-session-and-concurrency) |
 
 ---
 

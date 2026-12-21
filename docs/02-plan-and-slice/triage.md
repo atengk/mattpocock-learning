@@ -18,7 +18,7 @@ description: 仅面向他人提交的原始 Issue 与外部 PR 的分流状态�
 | **触发指令** | `/triage 看看有哪些需要我处理` · `/triage 看一下 #42` · `/triage 把 #42 直接移到 ready-for-agent` · `/triage 哪些票已经 ready-for-agent？` |
 | **核心产物** | 唯一分类标签（`bug`/`enhancement`）+ 唯一状态标签（5 选 1）+ 必带 AI 分流声明的评论（`Agent Brief` / `Triage Notes` / 关单说明）+ 被拒增强需求落盘至 `.out-of-scope/<concept>.md` |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/triage/SKILL.md) · [`AGENT-BRIEF.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/triage/AGENT-BRIEF.md) · [`OUT-OF-SCOPE.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/triage/OUT-OF-SCOPE.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 6 外来工单与外部 PR 分流实战）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 6 · 外来工单分流与独立工具锦囊](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

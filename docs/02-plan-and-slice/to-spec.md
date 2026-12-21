@@ -18,7 +18,7 @@ description: 在不打断规划窗口的前提下无追问综合全部决策，�
 | **触发指令** | 同窗直接输入 `/to-spec`；从探路地图坍缩时输入 `/to-spec #<map-id>`（或本地地图路径） |
 | **核心产物** | 写入配置追踪器的 7 段标准化 Spec（GitHub Issue 或 `.scratch/{feature-slug}/spec.md`），自动打上 `ready-for-agent` 标签 |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/to-spec/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/to-spec/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 多会话流 / 剧本 4 重构流 / 剧本 5 探路汇入主干）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 跨会话主干流](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 架构重构流](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 5 · 探路清图汇入](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 

@@ -18,7 +18,7 @@ description: 主干流最核心的日常起点：双调 grilling 与 domain-mode
 | **触发指令** | `/grill-with-docs <需求描述或改造目标>`（存量老库冷启动可用：`/grill-with-docs 帮我为现有代码库梳理初版 GLOSSARY.md`） |
 | **核心产物** | 即时更新的 `GLOSSARY.md` + 仅满足三门禁时才写入的少量 `docs/adr/NNNN-*.md` + **留存在当前会话的一手详细共识** |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/grill-with-docs/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/grill-with-docs/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1 主干直通 / 剧本 2 多会话流 / 剧本 4 老库冷启动）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 · 跨会话主干流](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 老库冷启动](/06-capstone-lab/playbook-04-legacy-architecture-evolution) |
 
 ---
 

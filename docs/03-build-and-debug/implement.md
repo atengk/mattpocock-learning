@@ -18,7 +18,7 @@ description: 人类掌舵的单票串行实现编排器：支持单会话小需�
 | **触发指令** | `/implement #<ticket>` · `/implement sandbox/.scratch/coupon-stacking/issues/01-single-threshold-coupon.md` · `/implement 按刚才对话达成的方案实施` |
 | **核心产物** | 当前 Git 分支上的干净提交（**绝不自动关闭远程/本地工单，也不私自勾选验收框**，交由人类审阅收尾以推进 Frontier） |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/implement/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/implement/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1 主干直通 / 剧本 2 逐票受控 / 剧本 6 外来分流落地）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 · 逐票受控](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 架构重构](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 5 · 迷雾清图汇入主干](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) · [剧本 6 · 外来分流落地](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

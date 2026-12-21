@@ -18,7 +18,7 @@ description: 将规格或当前对话拆解为端到端可验证的曳光弹垂�
 | **触发指令** | 同窗直接输入 `/to-tickets`，或传规格引用：`/to-tickets #<spec-id>` / `/to-tickets sandbox/.scratch/coupon-stacking/spec.md` |
 | **核心产物** | **本地模式**：`.scratch/<feature-slug>/issues/<NN>-<slug>.md`（严格一票一文件）；<br>**GitHub 模式**：按依赖顺序创建的子 Issue（Sub-issues）+ 原生阻塞边（`--blocked-by`）+ `ready-for-agent` 标签；**绝不修改或关闭父 Spec** |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/to-tickets/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/to-tickets/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 多会话流 / 剧本 4 宽重构 Expand–Contract）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 跨会话主干流](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 4 · 宽重构 Expand–Contract](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 5 · 探路汇入主干](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 
@@ -171,7 +171,7 @@ gh api repos/atengk/mattpocock-learning/issues/9 --jq .issue_dependencies_summar
    - 正解：绝对禁止！`/to-tickets` 拆出的工单已经过拷打、接缝确认和 Quiz 审阅，天生自带 `ready-for-agent`；[`/triage`](/02-plan-and-slice/triage) 只服务于外部提报进来的原始 Issue/PR，两条通道是在 `ready-for-agent` 汇合而非串联。
 2. **把宽重构强行硬塞成“垂直切片”或一票改完 800 个文件**
    - 症状：改一个核心领域类的构造签名，试图一票全改完导致上下文爆表、合并冲突地狱。
-   - 正解：识别到机械宽重构时，直接要求 `/to-tickets` 走 **Expand → 分批 Migrate → Contract** 三段切片（[06 阶段剧本 4](/06-capstone-lab/) 提供完整演练）。
+   - 正解：识别到机械宽重构时，直接要求 `/to-tickets` 走 **Expand → 分批 Migrate → Contract** 三段切片（[剧本 4 · 存量架构养护与宽重构](/06-capstone-lab/playbook-04-legacy-architecture-evolution) 提供完整演练）。
 3. **本地模式下偷懒把 6 张工单全写进一个 `tickets.md`**
    - 后果：后续逐票 `/implement` 或并发 `/implement-spec` 难以独立认领与跟踪每张票状态。
    - 正解：`Publish the tickets` 节硬性规定——必须一票一文件（`.scratch/<feature-slug>/issues/<NN>-<slug>.md`）。

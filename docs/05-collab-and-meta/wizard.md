@@ -20,7 +20,7 @@ description: 当研发或部署撞上只有人类能执行的第三方控制台�
 | **触发指令** | 无需背命令，遇到人工控制台/密钥配置墙时直接说“帮我用 `wizard` 生成一个配置 Stripe / 飞书 Webhook 与 GitHub Secrets 的交互式 Bash 向导” |
 | **核心产物** | 可执行的交互式 Bash 脚本（一次性放临时/scratch 路径，复用放 `scripts/setup-*.sh`），经 `bash -n` 与 `shellcheck` 静态验证，**Agent 绝不自己运行** |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/wizard/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/wizard/SKILL.md) · [`template.sh`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/wizard/template.sh) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 6 独立工具锦囊：撞上人机密钥墙自动生成向导）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 6 · 独立工具锦囊（`wizard` 零泄露密钥向导）](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 
@@ -195,4 +195,4 @@ gh auth status
 
 - **不确定第三方控制台最新菜单步骤时的调研伙伴**：[`research · 后台一手信源调研子代理`](/01-align-and-model/research)
 - **在 `/wayfinder` 探路遇到“需人类先开账号/领 Key 才能继续决策”时**：对应 [`/wayfinder`](/02-plan-and-slice/wayfinder) 的 `task`（HITL）决策票
-- **回到全局实战串联**：[06 · 真实项目多技能实战剧本（剧本 6 独立工具锦囊）](/06-capstone-lab/)
+- **回到全局实战串联**：[剧本 6 · 外来工单分流与独立工具锦囊](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit)

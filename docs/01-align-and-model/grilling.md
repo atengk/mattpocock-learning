@@ -18,7 +18,7 @@ description: 深入拆解 mattpocock/skills 全库高压追问的唯一事实源
 | **触发指令** | 通常由上层编排者自动加载；也可在对话中直接表达“拷打一下我这个想法 / grill me on ...”由模型自动激活 |
 | **核心产物** | 零隐性假设（nothing left silently assumed）的完整决策树共识；**在人类确认前绝不擅自行动** |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/grilling/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/grilling/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（贯通全部需要人类拍板的剧本）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 5 · 迷雾探路](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) · [剧本 6 · 外来分流](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

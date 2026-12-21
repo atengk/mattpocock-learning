@@ -12,7 +12,7 @@ description: 使用原生 Markmap 交互导图一图掌握 mattpocock/skills v1.
 
 ## 一、27 个正式技能全景交互导图（`v1.3.2`）
 
-按上游 `ask-matt` 官方心智分层组织全部 **27 个正式版技能**（`[User]` = 16 个仅用户触发的编排者，`[Model]` = 11 个可复用纪律与自动激活工具）：
+按上游 `/ask-matt` 官方心智分层组织全部 **27 个正式版技能**（`[User]` = 16 个仅用户触发的编排者，`[Model]` = 11 个可复用纪律与自动激活工具）：
 
 ```markmap
 # mattpocock/skills v1.3.2（27 正式技能）
@@ -125,13 +125,13 @@ description: 使用原生 Markmap 交互导图一图掌握 mattpocock/skills v1.
 
 | 教程阶段 | 覆盖正式技能（合计 27 个） | 阶段入口 |
 | :--- | :--- | :--- |
-| **00 · 开箱上手与全局心智**（2） | `/setup-matt-pocock-skills`、`/ask-matt` | [本阶段导览](/00-quickstart/) |
-| **01 · 需求对齐与领域建模**（8） | `/grill-me`、`grilling`、`/grill-with-docs`、`domain-modeling`、`/wait-what`、`/to-questionnaire`、`research`、`prototype` | [01 阶段导览](/01-align-and-model/) |
-| **02 · 规格拆解与任务规划**（4） | `/wayfinder`、`/to-spec`、`/to-tickets`、`/triage` | [02 阶段导览](/02-plan-and-slice/) |
-| **03 · 编码实现与闭环排障**（4） | `/implement`、`/implement-spec`、`tdd`、`diagnosing-bugs` | [03 阶段导览](/03-build-and-debug/) |
-| **04 · 评审重构与架构演进**（5） | `code-review`、`codebase-design`、`/improve-codebase-architecture`、`pr`、`/retro` | [04 阶段导览](/04-review-and-evolve/) |
-| **05 · 跨会话协作与元技能**（4） | `/handoff`、`/teach`、`wizard`、`writing-for-agents` | [05 阶段导览](/05-collab-and-meta/) |
-| **06 · 真实项目多技能实战剧本** | 将上述 27 技能还原为 6 套忠于官方拓扑的 `sandbox/` 组合剧本 | [06 组合剧本](/06-capstone-lab/) |
+| **00 · 开箱上手与全局心智**（2） | [`/setup-matt-pocock-skills`](/00-quickstart/setup-matt-pocock-skills)、[`/ask-matt`](/00-quickstart/ask-matt) | [本阶段导览](/00-quickstart/) |
+| **01 · 需求对齐与领域建模**（8） | [`/grill-me`](/01-align-and-model/grill-me)、[`grilling`](/01-align-and-model/grilling)、[`/grill-with-docs`](/01-align-and-model/grill-with-docs)、[`domain-modeling`](/01-align-and-model/domain-modeling)、[`/wait-what`](/01-align-and-model/wait-what)、[`/to-questionnaire`](/01-align-and-model/to-questionnaire)、[`research`](/01-align-and-model/research)、[`prototype`](/01-align-and-model/prototype) | [01 阶段导览](/01-align-and-model/) |
+| **02 · 规格拆解与任务规划**（4） | [`/to-spec`](/02-plan-and-slice/to-spec)、[`/to-tickets`](/02-plan-and-slice/to-tickets)、[`/wayfinder`](/02-plan-and-slice/wayfinder)、[`/triage`](/02-plan-and-slice/triage) | [02 阶段导览](/02-plan-and-slice/) |
+| **03 · 编码实现与闭环排障**（4） | [`/implement`](/03-build-and-debug/implement)、[`/implement-spec`](/03-build-and-debug/implement-spec)、[`tdd`](/03-build-and-debug/tdd)、[`diagnosing-bugs`](/03-build-and-debug/diagnosing-bugs) | [03 阶段导览](/03-build-and-debug/) |
+| **04 · 评审重构与架构演进**（5） | [`code-review`](/04-review-and-evolve/code-review)、[`codebase-design`](/04-review-and-evolve/codebase-design)、[`/improve-codebase-architecture`](/04-review-and-evolve/improve-codebase-architecture)、[`pr`](/04-review-and-evolve/pr)、[`/retro`](/04-review-and-evolve/retro) | [04 阶段导览](/04-review-and-evolve/) |
+| **05 · 跨会话协作与元技能**（4） | [`/handoff`](/05-collab-and-meta/handoff)、[`/teach`](/05-collab-and-meta/teach)、[`writing-for-agents`](/05-collab-and-meta/writing-for-agents)、[`wizard`](/05-collab-and-meta/wizard) | [05 阶段导览](/05-collab-and-meta/) |
+| **06 · 真实项目多技能实战剧本** | [剧本 1 直通](/06-capstone-lab/playbook-01-single-session-main-flow) · [剧本 2 跨窗/并发](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 3 排障](/06-capstone-lab/playbook-03-hard-bug-closed-loop) · [剧本 4 重构](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 5 探路](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) · [剧本 6 分流与锦囊](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) | [06 组合剧本](/06-capstone-lab/) |
 
 ---
 

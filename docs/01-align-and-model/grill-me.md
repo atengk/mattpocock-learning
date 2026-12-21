@@ -18,7 +18,7 @@ description: 面向无代码仓库场景的轻量深度拷打编排技能：调�
 | **触发指令** | `/grill-me <你的想法、方案草案或待拍板决策>` |
 | **核心产物** | 无强制落盘文档；产出的是当前会话内**全部分支已收敛的明确共识**（按需再整理成方案摘要或交接稿） |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/grill-me/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/grill-me/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（无仓库前期构思与独立工具锦囊）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 6 · 无仓库前期构思微剧本](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

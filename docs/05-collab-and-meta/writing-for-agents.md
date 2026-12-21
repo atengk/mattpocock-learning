@@ -18,7 +18,7 @@ description: 深度拆解编写 AGENTS.md、CLAUDE.md 与自定义技能的 6 �
 | **触发指令** | 无需刻意记命令，直接说“帮我按 `writing-for-agents` 审计并瘦身这份 `AGENTS.md`”或“帮我写一个新的自定义技能” |
 | **核心产物** | 高信噪比、可预测触发的 `AGENTS.md` / `CLAUDE.md`、披露式参考文档或自定义 `SKILL.md` |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/writing-for-agents/SKILL.md) · [`SKILL-MECHANICS.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/writing-for-agents/SKILL-MECHANICS.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（贯通 `/retro` 环境复利与自定义技能沉淀）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 跨会话主干复盘](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 3 · 并发排障防线沉淀](/06-capstone-lab/playbook-03-hard-bug-closed-loop) |
 
 ---
 

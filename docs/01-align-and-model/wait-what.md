@@ -18,7 +18,7 @@ description: 源码仅 3 行的对话内联急救器：当 AI 开始堆砌架构
 | **触发指令** | `/wait-what`（可附加你卡壳的具体句子，例如 `/wait-what 刚才“逆向状态补偿与锁券投影”到底在说什么？`） |
 | **核心产物** | 无文件落盘；产出一段附带少量前情上下文、采用简化技术表达且严格对齐 `GLOSSARY.md` 术语的重述说明 |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/wait-what/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/wait-what/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 1 主干直通流中途插播示范）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 1 · 主干单会话直通流（中途插播示范）](/06-capstone-lab/playbook-01-single-session-main-flow) |
 
 ---
 
@@ -79,9 +79,9 @@ flowchart LR
 
 <ReplayTurn role="agent" meta="重述后 · 前情 + 短句 + 统一领域语言">
 
-抱歉，我刚才说太绕了。先补一下前情：我们正在确认**履约订单（`FulfillmentOrder`）**在取消和算价时的 3 条底线规则。用 `sandbox/GLOSSARY.md` 里的词直白说，只有这 3 件事：
+抱歉，我刚才说太绕了。先补一下前情：我们正在确认**履约订单**（`FulfillmentOrder`）在取消和算价时的 3 条底线规则。用 `sandbox/GLOSSARY.md` 里的词直白说，只有这 3 件事：
 
-1. **还没付钱时取消**：叫**支付前撤单（`Cancel Before Payment`）**。订单从 `CREATED` 变成 `CANCELLED`，系统把已经锁住的**用户券实例（`UserCoupon`）**释放回 `AVAILABLE`，买家还能再用。
+1. **还没付钱时取消**：叫**支付前撤单**（`Cancel Before Payment`）。订单从 `CREATED` 变成 `CANCELLED`，系统把已经锁住的**用户券实例**（`UserCoupon`）释放回 `AVAILABLE`，买家还能再用。
 2. **已经付钱后取消**：禁止走撤单，必须走**支付后全额退款（`Full Refund`）**。订单在 `PAID`、`ALLOCATED` 或 `SHIPPED` 状态都可以整单退款并变成 `REFUNDED` 终态，不做部分退款。
 3. **优惠券面额比商品贵时**：触发**零元兜底（`Zero-Floor Protection`）**。实际优惠最多扣到和商品原价相等，买家实付 `0.00`，绝不会算出负数。
 

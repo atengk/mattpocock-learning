@@ -18,7 +18,7 @@ description: 派发全新上下文窗口的后台子代理核验官方文档、�
 | **触发指令** | 自然语言触发（如“后台调研一下 H2 内存数据库配合 Spring Data JPA 悲观锁的真实行为，落盘到 `docs/research/`”）或由 `/wayfinder` 自动触发 |
 | **核心产物** | 单份带逐条一手信源引用的 Markdown 调研文件（自动匹配仓库既有路径约定，例如本仓库统一落位 `docs/research/*.md`） |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/research/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/research/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 5 `/wayfinder` 迷雾探路并发烧完调研票）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 5 · 迷雾大项目探路匝道（并发烧完调研票）](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 

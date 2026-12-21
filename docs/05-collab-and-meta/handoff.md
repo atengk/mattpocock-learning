@@ -18,7 +18,7 @@ description: 精准还原 /handoff 在阶段边界 5 选 1 决策树中的真实
 | **触发指令** | `/handoff` 或定向说明下一会话目标：`/handoff 去独立目录用 prototype 验证订单撤单释券状态机` |
 | **核心产物** | 写入操作系统临时目录（`$TMPDIR` / `/tmp` / Windows `%TEMP%`）的便携 Markdown 交接文件（**绝不写入当前代码工作区**） |
 | **上游 `v1.3.2` 源码** | [`skills/productivity/handoff/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/handoff/SKILL.md) · [`ask-matt/PHASE-BOUNDARIES.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 绕道 `prototype` / 剧本 6 跳出 `/teach` 补课）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 跨会话流（绕道 `prototype`）](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 6 · 跨仓 `/teach` 与立项交接](/06-capstone-lab/playbook-06-triage-and-standalone-toolkit) |
 
 ---
 

@@ -20,7 +20,7 @@ description: 深度剖析 v1.3.0 正式毕业的整份规格并发编排器：�
 | **触发指令** | `/implement-spec #<spec-id>`（或传入本地规格路径，如 `/implement-spec sandbox/.scratch/coupon-stacking/spec.md`） |
 | **核心产物** | 单条完整落地的集成支（Integration Branch）+ 可选 Draft→Ready PR + 按追踪器约定逐票关闭的子工单 + 清理干净的本地 Worktree |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/implement-spec/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/implement-spec/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 2 对比演示 `/implement` 逐票 vs `/implement-spec` 并发推图）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 2 · 主干跨会话串行 vs 并发流](/06-capstone-lab/playbook-02-multi-session-and-concurrency) · [剧本 5 · 迷雾清图汇入主干](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 

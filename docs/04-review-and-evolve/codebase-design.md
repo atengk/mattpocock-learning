@@ -20,7 +20,7 @@ description: 掌握 mattpocock/skills 底层双词汇层之代码架构篇：8 �
 | **触发指令** | 通常由 `/improve-codebase-architecture` 或 `tdd` 自动拉入；当你想针对某个具体接口问“这里的接缝该放哪儿 / 用 Design It Twice 给我出 3 套接口对比”时按需引用 |
 | **核心产物** | 全项目统一的 8 词架构语言、依赖深化分类方案，或 `Design It Twice` 的 3–4 套激进差异接口深度对比与强观点推荐 |
 | **上游 `v1.3.2` 源码** | [`SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/codebase-design/SKILL.md) · [`DEEPENING.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/codebase-design/DEEPENING.md) · [`DESIGN-IT-TWICE.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/codebase-design/DESIGN-IT-TWICE.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 4 `sandbox/legacy` 深化与 `Design It Twice` 接口对比）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 4 · 存量架构养护与宽重构（`sandbox/legacy` + `Design It Twice`）](/06-capstone-lab/playbook-04-legacy-architecture-evolution) |
 
 ---
 
@@ -87,7 +87,7 @@ flowchart TB
 - **依赖分类**：`sandbox/legacy/` 全部状态与计价逻辑均在进程内完成（无外部 I/O），属于 **`1. In-process`**；
 - **删除测试判定**：
   - `LegacyCheckoutManager`、`LegacyDiscountHelper`、`LegacyOrderValidator` 删掉并内收后，强类型 ↔ `Map<String, Object>` 装箱拆箱与重复判空等复杂性直接**彻底消失**（不及格浅模块，立刻删）；
-  - `LegacyCheckoutRepository` 仅存在 1 个内存实现却向外暴露可变 Map——命中**“单适配器只是假想接缝”**，当前应私有化为模块内部字段（对照正面教材：`sandbox/order/OrderStore` 同时具备 `InMemoryOrderStore` 与 `JpaOrderStore` 双适配器，才构成真实接缝）；
+  - `LegacyCheckoutRepository` 仅存在 1 个内存实现却向外暴露可变 Map——命中“**单适配器只是假想接缝**”，当前应私有化为模块内部字段（对照正面教材：`sandbox/order/OrderStore` 同时具备 `InMemoryOrderStore` 与 `JpaOrderStore` 双适配器，才构成真实接缝）；
 - **既有约束**：必须保障默认全绿的 5 项行为锁定测试 `LegacyCheckoutFacadeTest` 零改动通过（或通过 Expand–Contract 兼容旧 13 参数签名）。
 
 </ReplayTurn>

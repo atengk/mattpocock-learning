@@ -149,7 +149,7 @@ description: 掌握 mattpocock/skills v1.3.2 最核心的工程拓扑（1 主干
 <details>
 <summary><strong>自测题 3：</strong>一个绿地大项目需要跨 3 天探索 10 多个未知技术决策（远超单会话容量），应该用 <code>/to-tickets</code> 还是 <code>/wayfinder</code>？</summary>
 
-- **标准答案**：先用 **`/wayfinder`** 建图并产出**决策票（Decision Tickets）**逐票消雾；清空地图后再执行 **`/to-spec #<map>`** 坍缩成规格并汇入主干流。
+- **标准答案**：先用 **`/wayfinder`** 建图并产出**决策票**（Decision Tickets）逐票消雾；清空地图后再执行 **`/to-spec #<map>`** 坍缩成规格并汇入主干流。
 - **依据**：`/wayfinder` 产出的是“决策”而非代码切片，严禁打 `ready-for-agent` 或直接写业务代码。
 
 </details>

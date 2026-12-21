@@ -17,7 +17,7 @@ description: "基于 mattpocock/skills v1.3.2 全量 27 个正式技能源码、
 
 ## 一、官方阶段模型与路由心智（基于 `ask-matt` 与 `PHASE-BOUNDARIES.md`）
 
-Matt Pocock 在仓库根目录 [`README.md`](https://github.com/mattpocock/skills/blob/v1.3.2/README.md) 开篇即明确反对把工程流程封装成僵化黑盒（原文点名 GSD、BMAD、Spec-Kit 试图“接管整个过程”反而剥夺工程师控制权），而是强调这套技能集是**“小巧、易改、可组合（small, easy to adapt, and composable）”**的积木。
+Matt Pocock 在仓库根目录 [`README.md`](https://github.com/mattpocock/skills/blob/v1.3.2/README.md) 开篇即明确反对把工程流程封装成僵化黑盒（原文点名 GSD、BMAD、Spec-Kit 试图“接管整个过程”反而剥夺工程师控制权），而是强调这套技能集是“**小巧、易改、可组合（small, easy to adapt, and composable）**”的积木。
 
 最集中体现作者真实心智模型的，是总路由器 [`skills/engineering/ask-matt/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/SKILL.md) 及其配套文档 [`PHASE-BOUNDARIES.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/ask-matt/PHASE-BOUNDARIES.md) 与官方指南 [`docs/engineering/ask-matt.md`](https://github.com/mattpocock/skills/blob/v1.3.2/docs/engineering/ask-matt.md)。
 
@@ -123,8 +123,8 @@ flowchart TB
 
 #### （1）Smart Zone（~150k tokens）与“何时不断窗、何时必须清窗”
 
-- **规划三步不断窗**：`grill-with-docs` → `to-spec` → `to-tickets` 必须保持在**同一个未打断的上下文窗口（one unbroken context window）**里完成。原因有二：
-  1. `grill-with-docs` 落盘的 `GLOSSARY.md` 只存术语、ADR 只存极少数不可逆权衡，**绝大多数具体业务/边界决策仅存在于当前对话窗口中**（`docs/engineering/grill-with-docs.md`），不断窗才能让 `to-spec` 作为**一手源（Primary Source）**无损综合；
+- **规划三步不断窗**：`grill-with-docs` → `to-spec` → `to-tickets` 必须保持在**同一个未打断的上下文窗口**（one unbroken context window）里完成。原因有二：
+  1. `grill-with-docs` 落盘的 `GLOSSARY.md` 只存术语、ADR 只存极少数不可逆权衡，**绝大多数具体业务/边界决策仅存在于当前对话窗口中**（`docs/engineering/grill-with-docs.md`），不断窗才能让 `to-spec` 作为**一手源**（Primary Source）无损综合；
   2. `to-spec` 与 `to-tickets` 同窗口执行，可避免巨型 Spec 从远程 Issue Tracker 拉取时被截断（`docs/engineering/to-spec.md` 与 `to-tickets.md` 均明确点出此坑）。
 - **Smart Zone 逃生阀**：前沿模型在约 **150k tokens** 内推理最敏锐（Smart Zone，超过后进入注意力和指令遵循能力退化的 Dumb Zone）。如果在完成 `/to-tickets` 之前窗口已经逼近 150k，不要硬撑，在最近的**阶段边界**执行 `/compact` 后继续（注意：不是用 `/handoff`）。
 - **实现阶段按票清窗**：一旦 `/to-tickets` 产出相互独立、带阻塞边的曳光弹工单，每个 `/implement` 都在 `/clear` 后的全新窗口中启动——前一张票的上下文已经是一次性可丢弃垃圾。
@@ -132,7 +132,7 @@ flowchart TB
 
 #### （2）阶段边界 5 选 1 有序决策树（`PHASE-BOUNDARIES.md`）
 
-作者将**阶段（Phase）**刻意定义为体感边界：*当你心想“好，这块搞定了”的那个时刻*。**只能在阶段边界做上下文去留决策**；阶段中途绝不 `/compact`（只会做两件事：继续，或把剩余子任务拆给 Subagent）。
+作者将**阶段**（Phase）刻意定义为体感边界：*当你心想“好，这块搞定了”的那个时刻*。**只能在阶段边界做上下文去留决策**；阶段中途绝不 `/compact`（只会做两件事：继续，或把剩余子任务拆给 Subagent）。
 
 到达阶段边界时，必须**从上到下依次发问，第一个“是”胜出**：
 
@@ -140,7 +140,7 @@ flowchart TB
 | :---: | :--- | :--- | :--- |
 | **1** | **能否在当前会话继续？**<br>（下一阶段需要本阶段的一手原始推演，且 Smart Zone ~150k 仍有余量，例如 `grilling → implement`） | **Continue** | **唯一保留一手源（Primary Source）的选项**，零成本、零失真；必须最先排除它，才考虑下面四种有损切换 |
 | **2** | **当前上下文对下一步是否完全无关？**<br>（探索、死胡同、决策已归档完毕，例如做完一张 Ticket 准备做下一张） | **`/clear`** | 最廉价的切窗方式，立刻归还完整窗口（且旧会话仍可恢复）；但风险是**单向的**——清掉仍需保留的上下文会永久丢失“Why” |
-| **3** | **工作是否必须“跨界迁移”？**<br>仅限 4 种窄场景：① 换 Harness（Claude → Codex）；② 换目录/仓库（典型是去独立目录跑 Prototype 或 Teach）；③ 发给人类同事；④ 阶段中途分叉一个支线任务不打断主线 | **`/handoff`** | 买的是**可移植性（Portability）**而非压缩率。文件写到系统临时目录（`$TMPDIR` / `%TEMP%`），通过路径/URL 引用 Spec/ADR/Issue 不复制正文。**官方明言：早期 `/handoff` 被过度神化，不跨界时根本不需要它** |
+| **3** | **工作是否必须“跨界迁移”？**<br>仅限 4 种窄场景：① 换 Harness（Claude → Codex）；② 换目录/仓库（典型是去独立目录跑 Prototype 或 Teach）；③ 发给人类同事；④ 阶段中途分叉一个支线任务不打断主线 | **`/handoff`** | 买的是**可移植性**（Portability）而非压缩率。文件写到系统临时目录（`$TMPDIR` / `%TEMP%`），通过路径/URL 引用 Spec/ADR/Issue 不复制正文。**官方明言：早期 `/handoff` 被过度神化，不跨界时根本不需要它** |
 | **4** | **下一步能否完全 AFK（脱离人工干预）完成？**<br>（边界收窄、无需中途纠偏，例如自动代码评审、文档调研） | **Subagent** | 派发**全新上下文窗口**的子代理独立干活并带回报告，主会话完全不被污染（`v1.3.2` PR #1341 专门加固所有子代理技能禁止 Fork 父上下文） |
 | **5** | **以上皆否？**<br>（上下文仍相关 + 同 Harness + 同目录 + 仍需人在环中） | **`/compact`** | **兜底默认项（Default），绝非首选（Not the first reach）**。附带定向指令（如 `/compact we're going to QA this area`）。把 `/compact` 当第一反应会导致新会话对被摘要压平的决策产生“自信的错误” |
 
@@ -292,7 +292,7 @@ pr (自动排版 PR 正文) ──▶ /retro (清窗前复盘环境)
 - **一手依据**：`ask-matt/SKILL.md` L24–L40、`docs/engineering/to-spec.md`、`docs/engineering/to-tickets.md`、`docs/engineering/implement.md`。
 - **核心工程纪律**：
   1. **Seam 必须前移到 `to-spec`**：`to-spec` 先定最少、最高层级的测试接缝（理想情况为 1 个），`tdd` 才不会在实现时让你盲选接缝，`code-review` 的 Spec 轴也会核查是否遵守了约定接缝。
-  2. **曳光弹垂直切片（Tracer Bullet）vs 宽重构例外（Expand–Contract）**：常规需求严禁按技术层横切（如“1 号票建表、2 号票写 API、3 号票写 UI”），每张票必须能端到端 Demo；唯独“全库改列名/改公共类型”这类**宽重构（Wide Refactor）**在 `to-tickets` 里走 **Expand → 分批 Migrate → Contract** 三步例外（`skills/engineering/to-tickets/SKILL.md` L40）。
+  2. **曳光弹垂直切片（Tracer Bullet）vs 宽重构例外（Expand–Contract）**：常规需求严禁按技术层横切（如“1 号票建表、2 号票写 API、3 号票写 UI”），每张票必须能端到端 Demo；唯独“全库改列名/改公共类型”这类**宽重构**（Wide Refactor）在 `to-tickets` 里走 **Expand → 分批 Migrate → Contract** 三步例外（`skills/engineering/to-tickets/SKILL.md` L40）。
   3. **串行安全边界**：绝不能在同一工作区并行开多个 `/implement` 会话（真实社区事故：`git commit --amend` 覆盖别票提交、`refs/stash` 串台）。且 `/implement` **不会自动关闭 Issue 或勾选验收框**，需由人类收尾以解锁下游 Frontier。
 
 #### 路径 1C：多会话任务图并发编排路径（`/implement-spec`，`v1.3.0` 正式毕业）
@@ -442,7 +442,7 @@ diagnosing-bugs (6 阶段强门禁，含敏感信息 <REDACTED> 脱敏红线)
      - 需要判断力的规范 → 写进 `CODING_STANDARDS.md`，交由 `code-review` 的 Standards 轴执行；
      - `AGENTS.md` / `CLAUDE.md` → **反向瘦身**，只保留导航指针，防止每次对话被废话塞满。
 2. **多会话技能学习（`/teach`）**：
-   - 不在工程构建链内，独占一个独立学习目录/仓库（严禁污染业务仓库），围绕 `MISSION.md`、`RESOURCES.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md`、`assets/*` 持续积累**存储强度（Storage Strength）**而非短暂流畅感。
+   - 不在工程构建链内，独占一个独立学习目录/仓库（严禁污染业务仓库），围绕 `MISSION.md`、`RESOURCES.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md`、`assets/*` 持续积累**存储强度**（Storage Strength）而非短暂流畅感。
    - 与工程流的唯一官方联动：拷打或设计中途发现自己根本不懂某项底层技术时，**别中断原会话**，用 `/handoff` 切到独立学习目录用 `/teach` 补课后再回来继续（`docs/productivity/teach.md`）。
 
 ---

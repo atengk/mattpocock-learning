@@ -88,7 +88,7 @@ npx skills@latest update
 
 ### 1. 摸清加载优先级与同名静默覆盖
 
-大多数主流 Agent 的技能发现均遵循**“越靠近当前仓库，优先级越高”**原则：
+大多数主流 Agent 的技能发现均遵循“**越靠近当前仓库，优先级越高**”原则：
 
 ```text
 第 1 优先级：工作区项目级定制（.agents/skills/<name>/ 散装技能、.agents/plugins/<dir>/ 项目级插件、.claude/skills/<name>/）

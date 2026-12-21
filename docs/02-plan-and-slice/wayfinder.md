@@ -18,7 +18,7 @@ description: 超出单会话容量的迷雾大项目专属汇入匝道：用共�
 | **触发指令** | **模式 1（建图）**：`/wayfinder <模糊大目标>`<br>**模式 2（消雾）**：`/wayfinder #<map>`（或本地 `map.md` 路径；子票号**可选**，省略时由 Agent 自动认领前沿首票） |
 | **核心产物** | `wayfinder:map` 低分辨率索引 Issue（或 `.scratch/<effort>/map.md`）+ 4 类子决策票（`wayfinder:research` / `prototype` / `grilling` / `task`，**严禁打 `ready-for-agent`**）+ 调研分支 `research/<name>` |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/wayfinder/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/wayfinder/SKILL.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 5 跨境履约多币种迷雾探路全流程）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 5 · 迷雾大项目探路匝道（跨境履约全流程）](/06-capstone-lab/playbook-05-wayfinder-fog-exploration) |
 
 ---
 

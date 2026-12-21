@@ -6,7 +6,7 @@ description: 全程不改一行代码的周期性深模块巡检编排器：YAGN
 
 # `/improve-codebase-architecture` · 周期性架构养护
 
-代码库不会因为单次提交瞬间烂掉，而是会在一周又一周的新需求叠加中悄然长出五层透传的浅模块。`/improve-codebase-architecture` 不是主干研发里的某道固定工序，而是一把每隔几天、或在大需求动手前拔出来巡检一次的**“架构体检听诊器”**——**它全程绝不修改一行生产源码**，只负责找出最具杠杆的深化候选项、画出直观对比报告，并陪你拷打收敛其中 1 项成为可进入主干流的清晰重构方案。
+代码库不会因为单次提交瞬间烂掉，而是会在一周又一周的新需求叠加中悄然长出五层透传的浅模块。`/improve-codebase-architecture` 不是主干研发里的某道固定工序，而是一把每隔几天、或在大需求动手前拔出来巡检一次的“**架构体检听诊器**”——**它全程绝不修改一行生产源码**，只负责找出最具杠杆的深化候选项、画出直观对比报告，并陪你拷打收敛其中 1 项成为可进入主干流的清晰重构方案。
 
 ## 1. 30 秒速查卡
 
@@ -18,7 +18,7 @@ description: 全程不改一行代码的周期性深模块巡检编排器：YAGN
 | **触发指令** | `/improve-codebase-architecture`（自动按近期 `git log` 热点扫描）或定向指定范围：`/improve-codebase-architecture 聚焦 sandbox/legacy/ 结账链路` |
 | **核心产物** | 可视化前后对比 HTML 诊断报告（上游默认落盘系统临时目录 `$TMPDIR`/`%TEMP%` 零污染仓库）+ 选定单项的收敛决策 + 按需更新的 `GLOSSARY.md` / 防复提 ADR |
 | **上游 `v1.3.2` 源码** | [`skills/engineering/improve-codebase-architecture/SKILL.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/improve-codebase-architecture/SKILL.md) · [`HTML-REPORT.md`](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/improve-codebase-architecture/HTML-REPORT.md) |
-| **所属组合剧本** | [06 · 真实项目多技能实战剧本（剧本 4 `sandbox/legacy` 老库冷启动 → 报告选型 → 深模块落地）](/06-capstone-lab/) |
+| **所属组合剧本** | [剧本 4 · 存量架构养护与宽重构（`sandbox/legacy`）](/06-capstone-lab/playbook-04-legacy-architecture-evolution) · [剧本 3 · 缺接缝条件分支](/06-capstone-lab/playbook-03-hard-bug-closed-loop) |
 
 ---
 
