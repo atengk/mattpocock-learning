@@ -73,12 +73,13 @@ function extractCleanCopyText(): string {
 
   const clone = root.cloneNode(true) as HTMLElement
   clone
-    .querySelectorAll('.line-numbers-wrapper, span.lang, button.copy, button.vp-code-wrap-toggle')
+    .querySelectorAll('.vp-code-header, .line-numbers-wrapper, span.lang, button.copy, button.vp-code-wrap-toggle')
     .forEach((el) => el.remove())
 
   const chunks: string[] = []
   for (const child of Array.from(clone.children)) {
-    const codeEl = child.matches('div[class*="language-"]') ? child.querySelector('pre code') : null
+    const isCodeBlock = child.matches('.vp-code-card, div[class*="language-"]')
+    const codeEl = isCodeBlock ? child.querySelector('pre code') : null
     const chunk = (codeEl ? codeEl.textContent : child.textContent) || ''
     const trimmed = chunk.replace(/\r\n/g, '\n').trim()
     if (trimmed) chunks.push(trimmed)
